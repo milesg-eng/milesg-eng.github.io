@@ -15,7 +15,7 @@
 <style>
 /* VOICE work: a portfolio shown to engineers and recruiters
    IDEA an engineering drawing set: the first sheet is a blueprint, the rest reads like a clean spec package
-   PICTURE the B27 pneumatic shifter test stand drawn as a working schematic, air pulsing, rod stroking
+   PICTURE real project photos carry the page; header is name and key figures
    COLOUR Berkeley Blue blueprint field, white line work, California Gold for air and highlights; white pages below
    TYPE Archivo (condensed, heavy) for display + IBM Plex Sans text, Plex Mono only for drawing callouts
    LAYOUT laptop: name left, key figures right, full-width schematic, title block strip; phone: name, figures, tall schematic */
@@ -27,7 +27,7 @@ a{color:inherit}
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 h1,h2,h3{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:78%;letter-spacing:-.02em;line-height:1.05;margin:0}
-.sheet{background:var(--blue);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(20px,3vw,36px));padding-bottom:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:24px 24px}
+.sheet{background:var(--blue);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(20px,3vw,36px));background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:24px 24px}
 nav{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between;align-items:center;font-size:15px;margin-bottom:clamp(18px,3vw,30px)}
 nav .links{display:flex;gap:18px;flex-wrap:wrap}
 nav a{text-decoration:none;opacity:.85;padding-block:8px}
@@ -40,17 +40,6 @@ h1{font-size:clamp(48px,7vw,80px);font-weight:800}
 .figs div{padding:12px 12px 12px 0;border-bottom:1px solid rgba(255,255,255,.35)}
 .figs b{display:block;font-family:Archivo,sans-serif;font-stretch:75%;font-weight:700;font-size:clamp(26px,3vw,34px);color:var(--gold);line-height:1.1;white-space:nowrap}
 .figs span{font-size:14px;opacity:.9}
-.fig{position:relative;height:460px;margin-top:clamp(12px,2vw,24px)}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.fig text{font:500 13px "IBM Plex Mono",ui-monospace,monospace;fill:#fff}
-.fig text.sub{fill:rgba(255,255,255,.72)}
-.tblock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid rgba(255,255,255,.55);border-bottom:0;font-size:14px}
-.tblock div{padding:10px 12px;border-right:1px solid rgba(255,255,255,.55)}
-.tblock div:last-child{border-right:0}
-.tblock small{display:block;font-size:13px;opacity:.7}
-.rod{animation:stroke 3.2s ease-in-out infinite}
-@keyframes stroke{0%,18%{transform:translateX(0)}42%,72%{transform:translateX(40px)}96%,100%{transform:translateX(0)}}
-@media (prefers-reduced-motion:reduce){.rod{animation:none;transform:translateX(40px)}}
 section h2{font-size:clamp(32px,4vw,44px);font-weight:800;color:var(--blueink);margin-bottom:8px}
 .intro{color:var(--muted);margin:0 0 28px;max-width:44em}
 .job{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:8px 40px;padding:22px 0;border-top:1px solid var(--line)}
@@ -93,8 +82,7 @@ dt{color:var(--muted);padding-right:18px}
 footer{background:var(--blue);color:#fff}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:15px}
 @media(max-width:860px){.head{grid-template-columns:minmax(0,1fr)}.card.wide{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:680px){.job{grid-template-columns:minmax(0,1fr)}.projects,.two{grid-template-columns:minmax(0,1fr)}.tblock{grid-template-columns:repeat(2,minmax(0,1fr))}.tblock div:nth-child(2){border-right:0}.tblock div:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.55)}.skill{grid-template-columns:minmax(0,1fr)}}
-</style>
+@media(max-width:680px){.job{grid-template-columns:minmax(0,1fr)}.projects,.two{grid-template-columns:minmax(0,1fr)}</style>
 </head>
 <body>
 
@@ -108,13 +96,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
         <p class="lede">Mechanical engineering student at UC Berkeley. Process engineering intern at Tesla Giga Texas on the Cybercab assembly line. I build race car systems, combat robots and 3D printers.</p>
       </div>
       <div class="figs" id="figs"></div>
-    </div>
-    <div class="fig" id="fig" role="img" aria-label="Schematic of the B27 pneumatic shifter test stand: HPA tank, Ninja regulator, pressure transducer, MAC 5/3 valve driven by an ESP32, and a shift cylinder pushing a lever against a load cell."></div>
-    <div class="tblock">
-      <div><small>Drawing</small>B27 pneumatic shifter test stand</div>
-      <div><small>Team</small>Berkeley Formula Racing</div>
-      <div><small>Measures</small>x(t), F(t), p(t) per shift</div>
-      <div><small>Drawn by</small>Miles G.</div>
     </div>
   </div>
 </header>
@@ -204,71 +185,12 @@ $("jobs").innerHTML=JOBS.map(j=>`<div class="job"><div><h3>${esc(j.org)}</h3><di
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const gal=m=>`<div class="gal"><div class="strip" tabindex="0" aria-label="Photos">${m.map(x=>`<figure${x.w?' class="w"':""}>${x.v?`<video src="${x.v}" poster="${x.p}" muted loop playsinline preload="metadata"${RM?" controls":" autoplay"}></video>`:`<img src="${x.s}" alt="${esc(x.c)}" loading="lazy">`}<figcaption>${esc(x.c)}</figcaption></figure>`).join("")}</div>${m.length>3?`<div class="gbtn"><button type="button" data-d="-1" aria-label="Previous photos">‹</button><button type="button" data-d="1" aria-label="Next photos">›</button></div>`:""}</div>`;
 $("projs").innerHTML=PROJS.map(p=>p.wide
-  ?`<article class="card wide"><div><h3>${esc(p.name)}${p.tag?`<span class="tag">${esc(p.tag)}</span>`:""}</h3><div class="when">${esc(p.when)}${p.spec?" · pictured at top":""}</div><p style="margin-top:10px">${esc(p.text)}</p></div>${p.spec?`<dl>${p.spec.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`:`<ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`}${p.media?gal(p.media):""}</article>`
+  ?`<article class="card wide"><div><h3>${esc(p.name)}${p.tag?`<span class="tag">${esc(p.tag)}</span>`:""}</h3><div class="when">${esc(p.when)}</div><p style="margin-top:10px">${esc(p.text)}</p></div>${p.spec?`<dl>${p.spec.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`:`<ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`}${p.media?gal(p.media):""}</article>`
   :`<article class="card"><h3>${esc(p.name)}</h3><div class="when">${esc(p.when)}</div><ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></article>`).join("");
 document.querySelectorAll(".gal").forEach(g=>{const s=g.querySelector(".strip");const go=d=>s.scrollBy({left:d*s.clientWidth*.8,behavior:RM?"auto":"smooth"});g.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>go(+b.dataset.d)));s.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){go(1);e.preventDefault()}if(e.key==="ArrowLeft"){go(-1);e.preventDefault()}});});
 $("skillrows").innerHTML=SKILLS.map(([k,list])=>`<div class="skill"><b>${esc(k)}</b><div class="chips">${list.map(([n,p])=>`<span class="${p?"pro":""}">${esc(n)}</span>`).join("")}</div></div>`).join("");
 $("edu").innerHTML=EDU.map(([s,d,t])=>`<div class="skill"><b>${esc(s)}</b><div><div style="font-weight:600">${esc(d)}</div><div style="color:var(--muted);font-size:15px">${esc(t)}</div></div></div>`).join("");
 
-/* ---------- SCHEMATIC ---------- */
-const fig=$("fig");
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const B="#003262",W_="#ffffff",G="#fdb515";
-const parts={
-  tank:`<rect x="-30" y="-66" width="60" height="132" rx="30" fill="${B}" stroke="${W_}" stroke-width="2"/><line x1="-30" y1="-36" x2="30" y2="-36" stroke="${W_}" stroke-width="1" stroke-dasharray="3 4"/><rect x="30" y="-7" width="14" height="14" fill="${B}" stroke="${W_}" stroke-width="2"/>`,
-  lpr:`<rect x="-26" y="-20" width="52" height="40" rx="6" fill="${B}" stroke="${W_}" stroke-width="2"/><circle cy="-31" r="10" fill="${B}" stroke="${W_}" stroke-width="2"/><path d="M-6 -31h12M0 -37v12" stroke="${W_}" stroke-width="1.5"/><path d="M-14 8 L14 -8" stroke="${G}" stroke-width="2"/>`,
-  tee:`<line x1="0" y1="-6" x2="0" y2="-40" stroke="${W_}" stroke-width="2"/><rect x="-12" y="-78" width="24" height="38" rx="4" fill="${B}" stroke="${W_}" stroke-width="2"/><circle r="7" fill="${W_}"/>`,
-  valve:[-54,-18,18].map((x,i)=>`<rect x="${x}" y="-20" width="36" height="40" fill="${B}" stroke="${W_}" stroke-width="2"/>`).join("")
-    +`<path d="M-48 10 L-30 -10M-30 -10l-7 1M-30 -10l-1 7 M-12 -12v24M12 -12v24 M24 -10 L42 10M42 10l-7-1M42 10l-1-7" stroke="${W_}" stroke-width="1.5" fill="none"/>`
-    +[-84,54].map(x=>`<rect x="${x}" y="-14" width="30" height="28" fill="${B}" stroke="${G}" stroke-width="2"/><line x1="${x}" y1="14" x2="${x+30}" y2="-14" stroke="${G}" stroke-width="1.5"/>`).join(""),
-  cyl:`<rect x="-70" y="-24" width="110" height="48" rx="3" fill="${B}" stroke="${W_}" stroke-width="2"/><g class="rod"><rect x="-12" y="-21" width="6" height="42" fill="${W_}"/><rect x="-6" y="-5" width="96" height="10" fill="${B}" stroke="${W_}" stroke-width="2"/><circle cx="92" r="6" fill="${B}" stroke="${W_}" stroke-width="2"/></g>
-    <line x1="138" y1="58" x2="138" y2="-64" stroke="${W_}" stroke-width="4"/><circle cx="138" cy="58" r="7" fill="${B}" stroke="${W_}" stroke-width="2"/><rect x="144" y="-38" width="22" height="34" fill="${B}" stroke="${G}" stroke-width="2"/><path d="M166 -21h16" stroke="${G}" stroke-width="2"/><path d="M122 66h32" stroke="${W_}" stroke-width="2"/><path d="M126 66l-6 8M136 66l-6 8M146 66l-6 8" stroke="${W_}" stroke-width="1.2"/>`,
-  esp:`<rect x="-60" y="-30" width="120" height="60" rx="4" fill="${B}" stroke="${W_}" stroke-width="2"/><rect x="-18" y="-16" width="36" height="32" fill="none" stroke="${W_}" stroke-width="1.5"/>`
-    +Array.from({length:11},(_,i)=>`<circle cx="${-50+i*10}" cy="-24" r="1.8" fill="${W_}"/><circle cx="${-50+i*10}" cy="24" r="1.8" fill="${W_}"/>`).join("")
-    +`<rect x="30" y="-12" width="16" height="12" fill="${G}"/>`
-};
-let lastH=0;
-function draw(){
-  const Wd=fig.clientWidth, narrow=Wd<680, H=narrow?760:460;
-  if(H!==lastH){lastH=H;fig.style.height=H+"px";}
-  const k=narrow?Math.min(1,Wd/440):Math.max(.62,Math.min(1.1,Wd/1100));
-  let P;
-  if(!narrow){
-    const y=H*.6;
-    P={tank:[Wd*.06,y,0],lpr:[Wd*.2,y,0],tee:[Wd*.31,y,0],valve:[Wd*.46,y,0],cyl:[Wd*.66,y,0],esp:[Wd*.46,H*.17,0]};
-  }else{
-    const c=Wd*.46;
-    P={tank:[c,80,0],lpr:[c,205,0],tee:[c,290,90],valve:[c,390,0],cyl:[c,520,90],esp:[Math.min(Wd-56*k,Wd*.8),290,0]};
-  }
-  const at=n=>P[n], g=(n)=>{const [x,y,r]=P[n];return `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${parts[n]}</g>`};
-  const rot=(n,lx,ly)=>{const [x,y,r]=P[n],a=r*Math.PI/180;return [x+k*(lx*Math.cos(a)-ly*Math.sin(a)),y+k*(lx*Math.sin(a)+ly*Math.cos(a))]};
-  const [vx,vy]=at("valve"), cIn=rot("cyl",-70,0), off=narrow?[12*k,0]:[0,12*k];
-  const air=`M${at("tank")[0]} ${at("tank")[1]} L${at("lpr")[0]} ${at("lpr")[1]} L${at("tee")[0]} ${at("tee")[1]} L${vx} ${vy}`;
-  const lines=`<path id="air" d="${air}" stroke="${W_}" stroke-width="3" fill="none"/>`
-    +[1,-1].map(s=>`<path d="M${vx+s*off[0]} ${vy+s*off[1]} L${cIn[0]+s*off[0]} ${cIn[1]+s*off[1]}" stroke="${W_}" stroke-width="3" fill="none"/>`).join("");
-  const [ex,ey]=at("esp"), tr=rot("tee",0,-78);
-  const wires=[-69,69].map(dx=>{const [cx,cy]=[vx+dx*k,vy-14*k];return `<path d="M${ex+(dx<0?-30:30)*k} ${ey+30*k} V${(ey+30*k+cy)/2} H${cx} V${cy}" stroke="${G}" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>`}).join("")
-    +(narrow?`<path d="M${tr[0]} ${tr[1]} H${ex-60*k}" stroke="${G}" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>`
-      :(()=>{const sx=at("tee")[0]+12*k,sy=at("tee")[1]-59*k,mx=ex-78*k;return `<path d="M${sx} ${sy} H${mx} V${ey} H${ex-60*k}" stroke="${G}" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>`})());
-  const L=narrow?{
-    tank:["HPA tank","4500 psi"],lpr:["Ninja LPR","regulator"],tee:["Transducer","0–200 psi"],valve:["MAC 5/3","two coils"],cyl:["Cylinder","1.5 × 1.5 in"],lever:["Load cell","gear load"],esp:["ESP32","+ MOSFETs"]
-  }:{
-    tank:["HPA tank","68 ci / 4500 psi"],lpr:["Ninja LPR","regulator"],tee:["Pressure transducer","0–200 psi, 0.5–4.5 V"],valve:["MAC 5/3 valve","two 12 V coils"],cyl:["Shift cylinder","1.5 in bore × 1.5 in stroke"],lever:["Lever + load cell","simulated gear load"],esp:["ESP32 controller","MOSFET coil drivers"]
-  };
-  const lab=(x,y,[a,b],anchor="middle")=>`<text x="${x}" y="${y}" text-anchor="${anchor}">${esc(a)}</text><text class="sub" x="${x}" y="${y+17}" text-anchor="${anchor}">${esc(b)}</text>`;
-  let labels;
-  if(!narrow){
-    const ly=vy+92*k;
-    labels=lab(at("tank")[0],vy+88*k,L.tank)+lab(at("lpr")[0],ly,L.lpr)+lab(at("tee")[0],vy-112*k,L.tee)+lab(vx,ly,L.valve)+lab(at("cyl")[0]-10*k,ly,L.cyl)+lab(at("cyl")[0]+150*k,vy+92*k+38,L.lever)+lab(ex,ey-30*k-28,L.esp);
-  }else{
-    const c=at("tank")[0],lx=h=>c-h*k-10;
-    labels=lab(lx(30),at("tank")[1]-4,L.tank,"end")+lab(lx(26),at("lpr")[1]-4,L.lpr,"end")+lab(lx(10),at("tee")[1]-4,L.tee,"end")+lab(lx(84),vy-4,L.valve,"end")+lab(lx(24),at("cyl")[1]-4,L.cyl,"end")+lab(lx(66),at("cyl")[1]+138*k-4,L.lever,"end")+lab(ex,ey-30*k-26,L.esp);
-  }
-  const token=reduce?"":`<circle r="6" fill="${G}"><animateMotion dur="3.2s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.4;1" calcMode="linear"><mpath href="#air"/></animateMotion></circle>`;
-  fig.innerHTML=`<svg viewBox="0 0 ${Wd} ${H}" aria-hidden="true">${lines}${wires}${g("tank")}${g("lpr")}${g("tee")}${g("valve")}${g("cyl")}${g("esp")}${token}${labels}</svg>`;
-}
-const ro=new ResizeObserver(()=>{if(fig.clientWidth!==ro.w){ro.w=fig.clientWidth;draw();}});
-ro.observe(fig);
 }
 </script>
 
