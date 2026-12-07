@@ -1,4 +1,4 @@
-# Miles G. — Engineering Portfolio
+# Miles Greenberg — Engineering Portfolio
 
 Static site. No build step.
 
