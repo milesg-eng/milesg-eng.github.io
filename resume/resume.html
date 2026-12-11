@@ -4,58 +4,114 @@
 <meta charset="utf-8">
 <title>Miles Greenberg - Resume</title>
 <meta name="author" content="Miles Greenberg">
+<meta name="description" content="Resume of Miles Greenberg, mechanical engineering student at UC Berkeley">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,700;75,800&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<!--
+  Source for media/Miles-Greenberg-Resume.pdf. Edit the text below, then run:
+    node resume/build.js
+  Keep it to one page: the build script warns if it spills over.
+-->
 <style>
-@page{size:Letter;margin:.45in .5in}
+@page{size:Letter;margin:.42in .5in}
 *{box-sizing:border-box}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{margin:0;font:9.6pt/1.3 "IBM Plex Sans",Arial,sans-serif;color:#111;font-variant-ligatures:none}
+body{margin:0;font:9.3pt/1.24 "IBM Plex Sans",Arial,sans-serif;color:#111;font-variant-ligatures:none;font-kerning:normal}
 a{color:inherit;text-decoration:none}
 .page{width:7.5in}
-header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5pt solid #003262;padding-bottom:5pt}
-h1{font-size:21pt;line-height:1;margin:0;font-weight:700;letter-spacing:-.01em;color:#003262}
-.tagline{margin-top:3pt;font-size:9.6pt;color:#333}
-.contact{text-align:right;font-size:9pt;line-height:1.4}
+header{text-align:center;padding-bottom:5pt;border-bottom:1.4pt solid #003262}
+h1{font:800 22pt/1 Archivo,"Arial Narrow",sans-serif;font-stretch:75%;letter-spacing:.01em;margin:0;color:#003262}
+.contact{margin-top:4pt;font-size:9.2pt}
 .contact a{color:#003262}
-h2{font-size:9.6pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#003262;margin:8pt 0 3pt;padding-bottom:1.5pt;border-bottom:.6pt solid #9aa4b2}
-.item{margin-top:4pt}
-.item:first-of-type{margin-top:0}
+.sep{color:#8a93a0;padding:0 4pt}
+h2{font:700 9.6pt/1.2 "IBM Plex Sans",sans-serif;letter-spacing:0;text-transform:uppercase;color:#003262;margin:6.5pt 0 2pt;padding-bottom:1.5pt;border-bottom:.6pt solid #a9b1bc}
+.item{margin-top:3.5pt}
+h2+.item{margin-top:0}
 .line{display:flex;justify-content:space-between;gap:12pt}
 .line b{font-weight:700}
-.line .r{white-space:nowrap;text-align:right}
+.line .r{white-space:nowrap;text-align:right;flex:none}
 .sub{font-style:italic}
-ul{margin:1.5pt 0 0;padding-left:11pt}
-li{margin:1pt 0;padding-left:1pt}
-li::marker{content:"• ";font-size:8pt}
-.kv{margin:1pt 0}
-.kv b{font-weight:600}
+.ctx{color:#444}
+ul{margin:1pt 0 0;padding-left:10pt;list-style:none}
+li{margin:.6pt 0;position:relative}
+li::before{content:"•";position:absolute;left:-8.5pt;color:#003262}
+.kv{margin:1.2pt 0}
+.kv b{font-weight:700}
+.cw{margin-top:1.2pt}
 </style>
 </head>
 <body>
 <div class="page">
 <header>
-  <div>
-    <h1>Miles Greenberg</h1>
-    <div class="tagline">Mechanical Engineering, UC Berkeley · Seeking Summer 2027 mechanical / manufacturing engineering internship</div>
-  </div>
-  <div class="contact">
-    <a href="mailto:milesgreenberg@berkeley.edu">milesgreenberg@berkeley.edu</a> · Berkeley, CA<br>
-    <a href="https://www.linkedin.com/in/milesjgreenberg">linkedin.com/in/milesjgreenberg</a> · <a href="https://milesg-eng.github.io/">milesg-eng.github.io</a>
-  </div>
+  <h1>Miles Greenberg</h1>
+  <div class="contact">Berkeley, CA<span class="sep">|</span><a href="mailto:milesgreenberg@berkeley.edu">milesgreenberg@berkeley.edu</a><span class="sep">|</span><a href="https://www.linkedin.com/in/milesjgreenberg">linkedin.com/in/milesjgreenberg</a><span class="sep">|</span><a href="https://milesg-eng.github.io/">Portfolio: milesg-eng.github.io</a></div>
 </header>
 
 <h2>Education</h2>
-<div class="item"><div class="line"><b>University of California, Berkeley</b><span class="r">Expected May 2028</span></div>
-<div class="line"><span>B.S. Mechanical Engineering · GPA 3.9</span><span class="r">Berkeley, CA</span></div></div>
+<div class="item"><div class="line"><span><b>University of California, Berkeley</b> – B.S. Mechanical Engineering, GPA 3.9</span><span class="r">Expected May 2028</span></div>
+<div class="cw"><b>Coursework:</b> Thermodynamics, Fluid Mechanics, Dynamics, Solid Mechanics, Manufacturing &amp; Design, Materials, Circuits</div></div>
+<div class="item"><div class="line"><span><b>Irvine Valley College</b> – A.S. Mechanical Engineering, GPA 4.0</span><span class="r">2022 – 2025</span></div></div>
 
 <h2>Experience</h2>
-<div class="item"><div class="line"><b>Tesla</b><span class="r">May 2026 – Dec 2026</span></div>
-<div class="line"><span class="sub">Manufacturing Process Engineering Intern, Cybercab Vehicle Assembly</span><span class="r">Austin, TX</span></div>
+<div class="item"><div class="line"><b>Tesla</b><span class="r">Austin, TX</span></div>
+<div class="line"><span class="sub">Manufacturing Process Engineering Intern – Cybercab Vehicle Assembly</span><span class="r">May 2026 – Dec 2026</span></div>
 <ul>
-<li>TODO</li>
+<li>Raised first-pass yield 18% on a 120-station rear module line by leading on-site root cause analysis and corrective action with the ultrasonic welding supplier; cleared a 1.25-hr stoppage and salvaged 2 scrapped units</li>
+<li>Owned 49 in-line deep-learning vision inspections ($356K est. ramp savings); trained 4+ engineers to deploy them</li>
+<li>Eliminated door-latch damage, a crash-safety risk, by reworking Keyence inline measurement datums with CNC-machined, heat-treated A2 tool-steel locators (ISO F7; CAD to shop in 3 days)</li>
+<li>Cut panel trim deviation from 10 mm to 0.5 mm off nominal across 120+ panels with a waterjet trim fixture built in 48 hrs; designed laser-aligned decal fixtures used on 100% of vehicles and a Starlink bracket jig (31 builds)</li>
+<li>Co-built a live yield dashboard in 2 months across ~1,200 stations (80+ lines): matched official yield within 1 pt at 97.6% of stations, surfaced ~7,700 hidden checks/day and cut trend queries 100× (33 s to 0.3 s)</li>
+<li>Built CyberCAD in 3 weeks: web 3D viewer of 62 Cybercab assemblies linked to BOM and install stations</li>
+<li>Ran the team's FDM/SLA print shop: 18+ requests, jig runs of up to 50 parts, same-day turnaround</li>
 </ul></div>
+
+<div class="item"><div class="line"><span><b>Berkeley Formula Racing</b> <span class="ctx">· B26 car: 10th overall, FSAE Michigan 2026</span></span><span class="r">Berkeley, CA</span></div>
+<div class="line"><span class="sub">Powertrain Engineer</span><span class="r">Sep 2025 – Present</span></div>
+<ul>
+<li>Redesigned fuel lines with quick-disconnect fittings, cutting fuel system maintenance time 75%</li>
+<li>Relocated the fuel pressure regulator mount for service access; checked the new mount in ANSYS Mechanical</li>
+<li>Designed 3D-printed welding fixtures that locate the shifter air tank tabs on the chassis for repeatable welds</li>
+<li>Leading the B27 pneumatic shifter test stand: measured on-car shift torque by gear pair (19 readings) and designed the ESP32 coil-driver PCB in KiCad with a hardwired stop; firmware holds a 40 ms coil command within 0.2 ms</li>
+</ul></div>
+
+<div class="item"><div class="line"><b>Combat Robotics at Berkeley</b><span class="r">Berkeley, CA</span></div>
+<div class="line"><span class="sub">Robot Engineer</span><span class="r">Sep 2025 – Present</span></div>
+<ul>
+<li>Designed High Roller, a 1-lb 3D-printed horizontal spinner: undefeated, 1st of 20; weapon modeled at 66 J and 69.6 m/s tip speed with Onshape chassis FEA; 38% more kinetic energy than competitor designs</li>
+<li>Designed M.O., a 3-lb belt-driven hammer saw robot: 2.467 lb at weigh-in, PA-CF gearbox, SR500 weapon, Tegris plates</li>
+</ul></div>
+
+<div class="item"><div class="line"><b>Bambeck Systems Inc.</b><span class="r">Santa Ana, CA</span></div>
+<div class="line"><span class="sub">Mechanical Engineering Intern</span><span class="r">May 2024 – Aug 2025</span></div>
+<ul>
+<li>Engineered a silica-desiccant purge-air dryer for a paper mill boiler's CO analyzer, eliminating CaF2 window fouling so the CO reading used for combustion control stayed reliable; flue-gas opacity fell 35% and boiler fuel efficiency rose 13%</li>
+<li>Designed an XLPE thermal insulator that improved analyzer TEC cooling stability 20%; redesigned the main PCB in Altium</li>
+<li>Installed, calibrated and troubleshot analyzers on site at refineries and a blast furnace</li>
+</ul></div>
+
+<div class="item"><div class="line"><b>Irvine Valley College</b><span class="r">Irvine, CA</span></div>
+<div class="line"><span class="sub">Baja SAE Suspension Lead · Robotics Club Vice President</span><span class="r">Aug 2023 – May 2025</span></div>
+<ul>
+<li>Led an 8-person sub-team to design, fabricate and integrate a double-wishbone suspension subframe; taught CAD and GD&amp;T</li>
+</ul></div>
+
+<h2>Projects</h2>
+<div class="item"><div class="line"><b>Scratch-Built FDM 3D Printer</b><span class="r">Jul 2024 – Aug 2025</span></div>
+<ul>
+<li>Designed the toolhead for center of mass and stiffness under jerk loads: 32% lower Klippain vibration power density than stock</li>
+<li>Klipper input shaper rates its max acceleration 140% above a $1,300-class commercial printer; 6061 aluminum 2020 frame</li>
+</ul></div>
+<div class="item"><div class="line"><span><b>Wall-Climbing Robot</b> <span class="ctx">· ENGR 7, Irvine Valley College</span></span><span class="r">Jan 2023 – May 2023</span></div>
+<ul>
+<li>Met a 1,250 g / $150 spec at 670 g and $133.90 with an X-drive omni-wheel chassis held to the wall by open-propeller suction</li>
+<li>Measured static friction by tilt test (μs ≈ 0.67) and halved the wall-to-inlet gap (15 to 7.5 mm) to raise suction</li>
+</ul></div>
+
+<h2>Skills</h2>
+<div class="kv"><b>CAD/CAE:</b> SolidWorks, Onshape, Inventor, AutoCAD, CATIA/3DEXPERIENCE, Fusion 360, Ansys Mechanical (FEA), KiCad, Altium</div>
+<div class="kv"><b>Manufacturing:</b> Fixture design, GD&amp;T, DFM, root cause analysis, FDM, SLA, CNC mill/lathe, waterjet, TIG/MIG welding, ultrasonic welding</div>
+<div class="kv"><b>Quality &amp; programming:</b> Python, MATLAB, SQL, JavaScript, Git, deep-learning vision inspection, Keyence inline measurement</div>
 </div>
 </body>
 </html>
