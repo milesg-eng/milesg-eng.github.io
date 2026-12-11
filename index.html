@@ -304,7 +304,7 @@ const PROJS=[
   {id:"tesla",grp:"design",feat:1,ctx:"Tesla internship",when:"May – Dec 2026",name:"Cybercab line: weld yield and production fixtures",
    cover:{from:"10",to:"0.5 mm",cap:"panel trim deviation from nominal, with a waterjet trim fixture I designed",stats:[["+18%","first-pass yield after weld root cause"],["48 h","trim fixture, start to deployment"],["120+","panels trimmed"],["3 days","CAD to shop, A2 locators"],["100%","of vehicles through my decal fixtures"],["31","Starlink bracket jig builds"]]},
    sum:"Raised first-pass yield 18% with a supplier weld root cause, then designed the locators and fixtures that cut trim deviation to 0.5 mm.",
-   text:"As a manufacturing process engineering intern on Cybercab vehicle assembly, I owned process engineering for a 120-station rear module line. This page covers the hardware side of that work: a weld yield root cause and the production fixtures I designed. The line is confidential, so this write-up is text only.",
+   text:"As a manufacturing process engineering intern on Cybercab vehicle assembly, I owned process engineering for a 120-station rear module line. The hardware side of that work was a supplier weld root cause and a set of production fixtures and locators. The line is confidential, so there are no photos.",
    pts:["## Ultrasonic weld yield",
     "Led on-site root cause analysis and corrective action with the ultrasonic welding supplier",
     "Result: first-pass yield up 18%, a 1.25-hour stoppage cleared on a 15 UPH line, and 2 scrapped units salvaged",
@@ -490,7 +490,7 @@ const byId=Object.fromEntries(PROJS.map(p=>[p.id,p]));
 const isProj=h=>!!byId[String(h).replace(/^#/,"")];
 
 $("figs").innerHTML=FIGS.map(([b,s,w,h])=>`<a class="fig" href="${h}"><b>${esc(b)}</b><p>${esc(s)}</p><small>${esc(w)} →</small></a>`).join("");
-$("pintro").textContent=`${PROJS.length} projects, from Tesla production fixtures to a 1-lb champion combat robot. Featured work first, then everything filed by discipline. Each one opens to the design decisions, test data and photos.`;
+$("pintro").textContent=`${PROJS.length} projects, from Tesla production fixtures to a 1-lb champion combat robot. Each one opens to the design decisions, test data and photos.`;
 
 const cover=(p,feat)=>{
   if(p.cover&&typeof p.cover==="object"){const c=p.cover;
@@ -510,7 +510,7 @@ $("groups").innerHTML=GROUPS.map(g=>{const l=inGroup(g);const f=PROJS.filter(p=>
 
 const ORDER=[...PROJS.filter(p=>p.feat),...GROUPS.flatMap(g=>inGroup(g))];
 const dlg=$("dlg");
-let curMedia=null,vio=null,gcN=0,pushed=false,curId=null;
+let curMedia=null,vio=null,gcN=0,pushed=false,curId=null,opener=null,openId=null;
 const galCols=()=>{const w=dlg.clientWidth||innerWidth;return w>=900?3:w>=561?2:1;};
 /* Gallery: fixed columns filled shortest-first, so items never jump between columns while photos load */
 function media(m){
@@ -543,7 +543,7 @@ const body=pts=>{if(!pts)return "";let out="",open=false;
 function open(id,push){
   const i=ORDER.findIndex(p=>p.id===id); if(i<0)return;
   const p=ORDER[i], prev=ORDER[(i-1+ORDER.length)%ORDER.length], next=ORDER[(i+1)%ORDER.length];
-  const was=dlg.open;curId=id;
+  const was=dlg.open;curId=id;if(!was){opener=document.activeElement;openId=id;}
   $("dcat").textContent=`${GT[p.grp]}${p.ctx?" · "+p.ctx:""}`;
   $("dcnt").textContent=`${i+1} / ${ORDER.length}`;
   const pb=$("dprev"),nb=$("dnext");pb.dataset.go=prev.id;nb.dataset.go=next.id;
@@ -566,7 +566,8 @@ function open(id,push){
 function shut(){if(dlg.open)dlg.close();}
 addEventListener("resize",()=>{if(dlg.open&&curMedia&&galCols()!==gcN){$("dgal").innerHTML=media(curMedia);wireGal();}gcN=galCols();});
 dlg.addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey||/VIDEO|INPUT|TEXTAREA/.test(e.target.tagName))return;const k={ArrowLeft:"dprev",ArrowRight:"dnext"}[e.key];if(!k)return;e.preventDefault();open($(k).dataset.go);});
-dlg.addEventListener("close",()=>{const t=document.querySelector(`.tile[data-id="${curId}"]`);if(t)setTimeout(()=>t.focus({preventScroll:false}),0);if(vio)vio.disconnect();curMedia=null;document.documentElement.style.overflow="";$("dbody").querySelectorAll("video").forEach(v=>{v.pause();v.removeAttribute("src");v.load();});
+dlg.addEventListener("close",()=>{/* focus goes back to whatever opened the dialog, or to the tile of the project last viewed if the reader paged on; never scroll the page */
+  const t=curId!==openId&&document.querySelector(`.tile[data-id="${curId}"]`)||opener;if(t&&t.focus)setTimeout(()=>t.focus({preventScroll:true}),0);if(vio)vio.disconnect();curMedia=null;document.documentElement.style.overflow="";$("dbody").querySelectorAll("video").forEach(v=>{v.pause();v.removeAttribute("src");v.load();});
   if(isProj(location.hash)){if(pushed){pushed=false;history.back();}else history.replaceState(null,"",location.pathname+location.search);}});
 $("dclose").addEventListener("click",shut);
 dlg.addEventListener("click",e=>{if(e.target===dlg){shut();return;}const g=e.target.closest("[data-go]");if(g){open(g.dataset.go);return;}const a=e.target.closest('a[href^="#"]');if(a&&isProj(a.getAttribute("href"))){e.preventDefault();open(a.getAttribute("href").slice(1));}});
@@ -575,8 +576,8 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');i
 const route=()=>{const id=location.hash.slice(1);if(byId[id])open(id,false);else if(dlg.open){pushed=false;shut();}};
 addEventListener("popstate",route);addEventListener("hashchange",route);route();
 
-$("jobs").innerHTML=JOBS.map(j=>`<div class="job${j.pts.length>3?" clip":""}"><div><h3>${esc(j.org)}</h3><div class="when">${esc(j.when)}<br>${esc(j.where)}</div></div><div><p class="role">${esc(j.role)}</p>${j.note?`<p class="note">${esc(j.note)}</p>`:""}<ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>${j.pts.length>3?`<button class="more-b" aria-expanded="false">Show ${j.pts.length-3} more</button>`:""}${j.case?`<a class="case" href="#${j.case}">${esc(j.case==="tesla"?"Case study: weld yield and production fixtures":byId[j.case].name)} →</a>`:""}</div></div>`).join("");
-$("jobs").addEventListener("click",e=>{const b=e.target.closest(".more-b");if(!b)return;const j=b.closest(".job");j.classList.remove("clip");b.remove();});
+$("jobs").innerHTML=JOBS.map(j=>`<div class="job${j.pts.length>4?" clip":""}"><div><h3>${esc(j.org)}</h3><div class="when">${esc(j.when)}<br>${esc(j.where)}</div></div><div><p class="role">${esc(j.role)}</p>${j.note?`<p class="note">${esc(j.note)}</p>`:""}<ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>${j.pts.length>4?`<button class="more-b" aria-expanded="false">Show ${j.pts.length-3} more</button>`:""}${j.case?`<a class="case" href="#${j.case}">${esc(j.case==="tesla"?"Case study: weld yield and production fixtures":byId[j.case].name)} →</a>`:""}</div></div>`).join("");
+$("jobs").addEventListener("click",e=>{const b=e.target.closest(".more-b");if(!b)return;const j=b.closest(".job");j.classList.remove("clip");const li=j.querySelectorAll("li")[3];li.tabIndex=-1;b.remove();li.focus({preventScroll:true});});
 $("skillrows").innerHTML=SKILLS.map(([k,l])=>`<div class="row"><b>${esc(k)}</b><div class="tags">${l.map(([n,p])=>`<span class="${p?"pro":""}">${esc(n)}</span>`).join("")}</div></div>`).join("");
 $("edu").innerHTML=EDU.map(([s,d,t])=>`<div class="row" style="grid-template-columns:minmax(0,1fr)"><div><b>${esc(s)}</b><div>${esc(d)}</div><div class="small">${esc(t)}</div></div></div>`).join("");
 }
