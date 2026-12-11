@@ -102,7 +102,7 @@ h2{font-size:clamp(36px,4.6vw,52px);font-weight:800}
 .spec .big{display:flex;align-items:center;gap:.14em;flex-wrap:wrap;font-family:Archivo,sans-serif;font-stretch:76%;font-weight:800;font-size:clamp(52px,6vw,84px);line-height:.95;color:var(--gold)}
 .spec .big .arr{width:.62em;height:.4em;flex:none}
 .spec .cap{font-size:15px;opacity:.9;max-width:22em;margin-top:8px}
-.spec>div{margin-block:auto}
+.spec{justify-content:flex-end}.spec .lbl{margin-bottom:auto}.spec>div{margin-bottom:10px}
 .spec ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 16px;border-top:1px solid rgba(255,255,255,.2);padding-top:14px}
 .spec li{margin:0;font-size:13px;line-height:1.3;opacity:.9}
 .spec li b{display:block;font-family:Archivo,sans-serif;font-stretch:80%;font-size:24px;color:#fff;opacity:1}
@@ -303,7 +303,7 @@ const GROUPS=[
 const PROJS=[
   {id:"tesla",grp:"design",feat:1,ctx:"Tesla internship",when:"May – Dec 2026",name:"Cybercab line: weld yield and production fixtures",
    cover:{from:"10",to:"0.5 mm",cap:"panel trim deviation from nominal, with a waterjet trim fixture I designed",stats:[["+18%","first-pass yield after weld root cause"],["48 h","trim fixture, start to deployment"],["120+","panels trimmed"],["3 days","CAD to shop, A2 locators"],["100%","of vehicles through my decal fixtures"],["31","Starlink bracket jig builds"]]},
-   sum:"A supplier weld root cause, inline measurement locators and production fixtures on Tesla's Cybercab assembly line.",
+   sum:"Raised first-pass yield 18% with a supplier weld root cause, then designed the locators and fixtures that cut trim deviation to 0.5 mm.",
    text:"As a manufacturing process engineering intern on Cybercab vehicle assembly, I owned process engineering for a 120-station rear module line. This page covers the hardware side of that work: a weld yield root cause and the production fixtures I designed. The line is confidential, so this write-up is text only.",
    pts:["## Ultrasonic weld yield",
     "Led on-site root cause analysis and corrective action with the ultrasonic welding supplier",
@@ -345,11 +345,12 @@ const PROJS=[
    fix:"The front of the chassis blew apart during a match, so I reprinted it with a region of 100% infill there.",
    lead:{s:"media/highroller-spinup.jpg",c:"Spin-up model: 66 J stored at 10,640 rpm (69.6 m/s tip speed), 59.8 J (90%) at 0.42 s"},
    pts:["## Design decisions",
-    "Shell weapon that puts its mass at the rim for a 1.06 × 10⁻⁴ kg·m² moment of inertia inside the 1-lb limit; tuned for 38% more kinetic energy than competitor designs",
+    "Shell weapon that puts its mass at the rim for a 1.06 × 10⁻⁴ kg·m² moment of inertia inside the 1-lb limit",
     "Printed in SuperPLA+, tougher than the standard PLA most teams use, with geometry, infill and print orientation tuned for strength",
     "Brushed N20 gearmotors for drive",
     "## Analysis",
     "Spin-up model: 66 J stored at 10,640 rpm and 69.6 m/s tip speed, reaching 90% of that in 0.42 s",
+    "38% more kinetic energy than the competitor designs I compared it against",
     "Chassis FEA in Onshape",
     "## Result",
     "Undefeated through the bracket, 1st of 20"],
