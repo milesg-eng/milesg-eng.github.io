@@ -51,9 +51,9 @@ nav.top span a.cv{color:var(--gold);font-weight:600}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:4px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid rgba(255,255,255,.4);color:#fff}
 .btn.pri{background:var(--gold);border-color:var(--gold);color:#111}
 .btn:hover{filter:brightness(1.1);border-color:#fff}
-.shot{position:relative;margin:0;border-radius:10px;overflow:hidden;width:100%;height:clamp(300px,calc(100svh - 400px),470px)}
+.shot{position:relative;margin:0 calc(-1*(max(5vw,16px) + max(0px,(100vw - 1200px)/2))) 0 0;overflow:hidden;height:clamp(360px,calc(100svh - 340px),600px);-webkit-mask-image:linear-gradient(to right,transparent 0,#000 18%);mask-image:linear-gradient(to right,transparent 0,#000 18%)}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
-.shot figcaption{position:absolute;left:10px;right:10px;bottom:10px;font-size:13px;line-height:1.35;background:rgba(0,0,0,.62);padding:5px 9px;border-radius:3px;width:fit-content}
+.shot figcaption{position:absolute;right:max(14px,env(safe-area-inset-right,0px));bottom:12px;font-size:13px;line-height:1.35;background:rgba(0,0,0,.62);padding:5px 9px;border-radius:3px;width:fit-content}
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(24px,3vw,40px)}
 .fig{display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.14);border-top:2px solid var(--gold);border-radius:8px;padding:14px 16px;background:rgba(255,255,255,.03);color:#fff;text-decoration:none;transition:background .2s}
 .fig:hover{background:rgba(255,255,255,.08)}
@@ -90,6 +90,25 @@ h2{font-size:clamp(36px,4.6vw,52px);font-weight:800}
 .tile:focus-visible{outline:none}.tile:focus-visible .ph{outline:3px solid var(--focus);outline-offset:3px}
 .tile:hover h4,.tile:hover h3,.tile:focus-visible h4,.tile:focus-visible h3{color:var(--blue)}
 .tile:hover .more,.tile:focus-visible .more{text-decoration:underline;text-underline-offset:3px}
+.tile .ph{transition:transform .25s ease,box-shadow .25s ease}
+.tile:hover .ph,.tile:focus-visible .ph{transform:translateY(-3px);box-shadow:0 16px 32px -16px rgba(8,14,28,.5)}
+.bp{background-color:var(--panel);background-image:radial-gradient(circle,color-mix(in srgb,var(--blue) 28%,transparent) 1px,transparent 1.3px);background-size:18px 18px}
+.cnt-b{position:absolute;right:10px;top:10px;z-index:2;background:rgba(8,12,18,.72);color:#fff;font-size:12px;padding:3px 8px;border-radius:3px;font-variant-numeric:tabular-nums}
+.badge{z-index:2}
+.ph video.pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s;z-index:1}
+.ph video.pv.on{opacity:1}
+.ovl{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:72px 20px 18px;background:linear-gradient(transparent,rgba(5,8,14,.92) 70%);color:#fff}
+.ovl .meta{color:rgba(255,255,255,.9);margin-top:0;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.feat .tile .ovl h3{color:#fff}
+.tile:hover .ovl h3,.tile:focus-visible .ovl h3{color:var(--gold)}
+.grid.big{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.grid.big.n2{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.grid.big>.tile{align-self:stretch;display:flex;flex-direction:column}
+.grid.big.n3>.tile:first-child{grid-row:span 2}
+.grid.big>.tile:first-child h4{font-size:clamp(28px,2.8vw,34px)}
+.grid.big.n3>.tile:first-child .ph{flex:1;aspect-ratio:auto;min-height:340px}
+.grid.big.n2>.tile:first-child .ph{aspect-ratio:5/4}
+.grid.big.n2>.tile:last-child .ph{flex:1;aspect-ratio:auto}
 .tile .meta{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:13px;color:var(--muted);letter-spacing:.01em}
 .tile .meta span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 .tile h4{font-family:Archivo,sans-serif;font-stretch:80%;letter-spacing:-.01em;font-size:24px;line-height:1.1;font-weight:700;margin:4px 0 0}
@@ -97,7 +116,7 @@ h2{font-size:clamp(36px,4.6vw,52px);font-weight:800}
 .tile .more{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;color:var(--blue)}
 .badge{position:absolute;left:10px;top:10px;background:var(--gold);color:#111;font-size:12px;font-weight:600;padding:3px 8px;border-radius:3px}
 /* typographic cover for work with no public photos */
-.spec{width:100%;height:100%;background:linear-gradient(160deg,#003262,#0b1a33);color:#fff;padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.spec{width:100%;height:100%;background:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(160deg,#003262,#0b1a33);color:#fff;padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;justify-content:space-between;gap:12px}
 .spec .lbl{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
 .spec .big{display:flex;align-items:center;gap:.14em;flex-wrap:wrap;font-family:Archivo,sans-serif;font-stretch:76%;font-weight:800;font-size:clamp(52px,6vw,84px);line-height:.95;color:var(--gold)}
 .spec .big .arr{width:.62em;height:.4em;flex:none}
@@ -161,26 +180,80 @@ dialog::backdrop{background:rgba(5,8,14,.78)}
 dl{display:grid;grid-template-columns:max-content minmax(0,1fr);align-content:start;margin:0;font-size:15px;border-bottom:1px solid var(--line)}
 dt,dd{margin:0;padding:7px 0;border-top:1px solid var(--line)}
 dt{color:var(--muted);padding-right:18px}
-.galh{font:600 13px/1.2 "IBM Plex Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:30px 0 12px;padding-top:18px;border-top:1px solid var(--line)}
-.gal{display:grid;grid-template-columns:repeat(var(--gc,3),minmax(0,1fr));gap:14px;align-items:start}
-.gcol{display:flex;flex-direction:column;gap:18px}
-.gal figure{margin:0}
-.gal img,.gal video{width:100%;height:auto;border-radius:6px;background:var(--panel)}
-.gal img{aspect-ratio:var(--ar,4/3);object-fit:cover}
-.gal video{aspect-ratio:var(--ar,4/3);object-fit:contain;background:#000}
-.gal figure.f img{background:var(--paper);padding:6px;object-fit:contain;border:1px solid var(--line)}
-.gal figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.35}
-.gal a{display:block;border-radius:6px}
+.chap{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:34px 0 14px;padding-top:18px;border-top:1px solid var(--line)}
+.galh{font:600 13px/1.2 "IBM Plex Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}
+.va{font:inherit;font-size:14px;font-weight:600;color:var(--blue);background:none;border:0;min-height:44px;padding:0 2px;cursor:pointer}
+.va:hover{text-decoration:underline;text-underline-offset:3px}
+/* photos: justified mosaic rows, sized in script so every row fills the width */
+.jg{display:flex;flex-direction:column;gap:10px}
+.jr{display:flex;gap:10px}
+.gi{position:relative;margin:0;flex:none;width:var(--w);height:var(--h);border-radius:6px;overflow:hidden;background:var(--panel)}
+.gi button,.cgi button,.dimg{display:block;width:100%;padding:0;border:0;margin:0;background:none;color:inherit;font:inherit;cursor:zoom-in;border-radius:inherit}
+.gi button{height:100%}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease,opacity .4s ease}
+.gi img:not(.ld){opacity:0}
+.gi:hover img{transform:scale(1.025)}
+.gi button:focus-visible{outline-offset:-3px}
+.gi figcaption{position:absolute;left:0;right:0;bottom:0;padding:36px 12px 10px;font-size:13px;line-height:1.35;color:#fff;background:linear-gradient(transparent,rgba(5,8,14,.85));opacity:0;transition:opacity .2s;pointer-events:none}
+@media(hover:hover) and (pointer:fine){.gi:hover figcaption,.gi:focus-within figcaption{opacity:1}}
+@media not ((hover:hover) and (pointer:fine)){.gi figcaption{display:none}}
+.play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(8,12,18,.62);border:2px solid rgba(255,255,255,.85);pointer-events:none}
+.play::after{content:"";position:absolute;left:21px;top:16px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #fff}
+.fsc{display:none}
+/* CAD, drawings and data: white cards, captions always shown */
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px 16px}
+.cgi{margin:0}
+.cgi button{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:8px}
+.cgi button:hover{border-color:var(--blue)}
+.cgi img{width:100%;aspect-ratio:4/3;object-fit:contain}
+.cgi.w img{aspect-ratio:2/1}
+.cgi figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.35}
+@media(min-width:760px){.cgi.w{grid-column:span 2}}
+/* project cover: photo beside a dark title panel, or a wide banner */
+.dcover{position:relative;margin:-24px -24px 24px;background:var(--night);color:#fff}
+.dcover.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:min(72svh,640px)}
+.dimg{position:relative;overflow:hidden}
+.dimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dimg.bp img{object-fit:contain;padding:clamp(16px,3vw,40px);mix-blend-mode:multiply}
+.dimg.card{cursor:auto}.dimg .spec{position:relative;min-height:100%}
+.dtxt{padding:clamp(24px,3.6vw,48px);display:flex;flex-direction:column;justify-content:center}
+.kick{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+.dcover h2{color:#fff;font-size:clamp(32px,3.8vw,48px)}
+.dcover .dmeta{color:rgba(255,255,255,.72)}
+.dcover .lead{color:rgba(255,255,255,.9);font-size:16.5px;margin:18px 0 0}
+.dcover.wide .dimg{width:100%;aspect-ratio:21/9;max-height:56svh}
+.dcover.wide .dimg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(transparent,rgba(5,8,14,.86));pointer-events:none}
+.dcover.wide .dtxt{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:24px clamp(24px,3.6vw,48px);pointer-events:none}
+.ks{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0 0;padding:18px 0 0;border-top:1px solid var(--line);max-width:44em}
+.ks li{margin:0;font-size:13px;line-height:1.3;color:var(--muted)}
+.ks b{display:block;font-family:Archivo,sans-serif;font-stretch:76%;font-size:clamp(26px,2.6vw,34px);line-height:1;color:var(--blue);margin-bottom:5px;white-space:nowrap}
+.dcover .ks{border-color:rgba(255,255,255,.18)}.dcover .ks li{color:rgba(255,255,255,.8)}.dcover .ks b{color:var(--gold)}
+.dtop .ks{margin:0 0 20px;padding:0 0 18px;border-top:0;border-bottom:1px solid var(--line)}
+/* lightbox */
+.lb{--focus:#fdb515;position:fixed;inset:0;z-index:10;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#05080e;color:#fff;opacity:0;transition:opacity .15s}
+.lb[hidden]{display:none}.lb.on{opacity:1}
+.lbbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px 20px}
+.lbbar .cnt{font-size:14px;color:rgba(255,255,255,.75);font-variant-numeric:tabular-nums}
+.lbbar div{display:flex;gap:6px}
+.lb .ib{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.28)}
+.lb .ib:hover{border-color:var(--gold);color:var(--gold)}
+.lbstage{display:flex;align-items:center;justify-content:center;min-height:0;padding:0 4vw}
+.lbstage img,.lbstage video{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px;background:#000}
+.lbcap{justify-self:center;max-width:60em;margin:0;padding:12px 20px calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font-size:15px;line-height:1.4;color:rgba(255,255,255,.9)}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
 .pager button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pager button:hover{border-color:var(--blue);color:var(--blue)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tile .ph img.fit{background:#fff;mix-blend-mode:normal}:root:not([data-theme=light]) .hero{border-bottom:1px solid rgba(253,181,21,.28)}:root:not([data-theme=light]) img.fit,:root:not([data-theme=light]) .gal figure.f img,:root:not([data-theme=light]) .lfig:not(.ph) img{filter:brightness(.88)}}
-:root[data-theme=dark] .tile .ph img.fit{background:#fff;mix-blend-mode:normal}:root[data-theme=dark] .hero{border-bottom:1px solid rgba(253,181,21,.28)}:root[data-theme=dark] img.fit,:root[data-theme=dark] .gal figure.f img,:root[data-theme=dark] .lfig:not(.ph) img{filter:brightness(.88)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bp{background-color:#e3e8ef;background-image:radial-gradient(circle,#9aa6b8 1px,transparent 1.3px)}:root:not([data-theme=light]) .bp{filter:brightness(.9)}:root:not([data-theme=light]) .hero{border-bottom:1px solid rgba(253,181,21,.28)}:root:not([data-theme=light]) .cgi button,:root:not([data-theme=light]) .lfig:not(.ph) img{filter:brightness(.88)}}
+:root[data-theme=dark] .bp{background-color:#e3e8ef;background-image:radial-gradient(circle,#9aa6b8 1px,transparent 1.3px)}:root[data-theme=dark] .bp{filter:brightness(.9)}:root[data-theme=dark] .hero{border-bottom:1px solid rgba(253,181,21,.28)}:root[data-theme=dark] .cgi button,:root[data-theme=dark] .lfig:not(.ph) img{filter:brightness(.88)}
 @media(min-width:761px){.hero h1{white-space:nowrap}}
-@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.odd>.tile:first-child{grid-column:1/-1}.grid.odd>.tile:first-child .ph{aspect-ratio:16/9}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.dtop{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.odd>.tile:first-child{grid-column:1/-1}.grid.odd>.tile:first-child .ph{aspect-ratio:16/9}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.dtop{grid-template-columns:minmax(0,1fr)}
+ .grid.big,.grid.big.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.big.n3>.tile:first-child{grid-row:auto}.grid.big.n3>.tile:first-child .ph{flex:none;min-height:0;aspect-ratio:16/9}.grid.big.n2>.tile:first-child .ph,.grid.big.n2>.tile:last-child .ph{flex:none;aspect-ratio:4/3}
+ .dcover.split{grid-template-columns:minmax(0,1fr);min-height:0}.dcover.split .dimg{aspect-ratio:4/3;max-height:62svh}.dcover.split .dimg.card{aspect-ratio:auto;max-height:none}.dcover .dimg.bp{aspect-ratio:16/10}.dcover.wide .dimg{aspect-ratio:16/9}
+}
 @media(max-width:760px){
  .hgrid,.job,.two,.ghead{grid-template-columns:minmax(0,1fr)}
- .shot{height:auto;aspect-ratio:4/3}
+ .shot{order:-1;height:auto;aspect-ratio:5/4;max-height:62svh;margin:calc(-1*clamp(28px,3.4vw,52px)) calc(-1*max(5vw,16px)) 0;-webkit-mask-image:none;mask-image:none}
+ .shot figcaption{right:auto;left:12px}
  .feat{grid-template-columns:minmax(0,1fr);gap:36px}.feat .tile:first-child{grid-row:auto}.feat .tile:first-child .ph{flex:none;min-height:0;aspect-ratio:4/3}.feat .tile .ph{aspect-ratio:4/3}
  nav.top span{gap:2px;font-size:14px}nav.top span a{padding:0 7px}
  .ghead{gap:6px}
@@ -191,7 +264,7 @@ dt{color:var(--muted);padding-right:18px}
 }
 .more-b{display:none;align-items:center;min-height:44px;font:inherit;font-size:15px;font-weight:600;color:var(--blue);background:none;border:0;padding:0;cursor:pointer;margin-right:16px}
 @media(max-width:560px){
- .grid,.grid.n2{grid-template-columns:minmax(0,1fr)}.grid.odd>.tile:first-child .ph,.grid .ph{aspect-ratio:4/3}
+ .grid,.grid.n2,.grid.big,.grid.big.n2{grid-template-columns:minmax(0,1fr)}.grid.odd>.tile:first-child .ph,.grid .ph{aspect-ratio:4/3}
  .hero .btn{flex:1 1 auto;padding:0 12px}
  nav.top .in{gap:8px}nav.top b{font-size:18px}
  dialog{width:100%;max-height:100svh;height:100svh;border-radius:0;max-width:none}
@@ -200,8 +273,19 @@ dt{color:var(--muted);padding-right:18px}
  nav.top span a.hide{display:none}
  .fig{padding:12px 14px}.fig p{font-size:14px}
  .spec ul{grid-template-columns:repeat(2,minmax(0,1fr))}.spec ul li:nth-child(n+5){display:none}
+ .grid.big>.tile:first-child .ph,.grid.big.n2>.tile:first-child .ph,.grid.big.n2>.tile:last-child .ph,.grid.big.n3>.tile:first-child .ph{aspect-ratio:4/3}
+ .dcover{margin:-24px -16px 20px}.dtxt{padding:22px 16px 26px}.dcover .lead{font-size:16px}
+ .ks{gap:10px}.ks b{font-size:26px}
+ /* phones: photos become a swipeable strip */
+ .jg{display:grid;grid-auto-flow:column;grid-auto-columns:84%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:0 16px;scroll-padding:0 16px;overscroll-behavior-x:contain}
+ .jg::-webkit-scrollbar{display:none}
+ .jr{display:contents}
+ .gi{width:auto;height:auto;aspect-ratio:4/5;scroll-snap-align:start}
+ .fsc{display:block;margin:8px 0 0;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+ .cg{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}.cgi.w{grid-column:1/-1}.cgi button{padding:4px}
+ .lbstage{padding:0}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile .ph img{transition:none}.tile:hover .ph img,.tile:focus-visible .ph img{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile .ph,.tile .ph img,.gi img,.gi figcaption,.lb{transition:none}.tile:hover .ph img,.tile:focus-visible .ph img,.tile:hover .ph,.tile:focus-visible .ph,.gi:hover img{transform:none}}
 </style>
 
 <a class="skip" href="#main">Skip to main content</a>
@@ -243,7 +327,7 @@ dt{color:var(--muted);padding-right:18px}
   <div class="btns"><a class="btn pri" href="mailto:milesgreenberg@berkeley.edu">Email me</a><a class="btn" href="media/Miles-Greenberg-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><a class="btn" href="https://www.linkedin.com/in/milesjgreenberg">LinkedIn</a></div>
 </div></footer>
 
-<dialog id="dlg" aria-labelledby="dtitle"><div class="dh"><span class="small" id="dcat"></span><div class="dnav"><span class="hint" aria-hidden="true">← → to browse</span><span class="cnt" id="dcnt"></span><button class="ib" id="dprev">‹</button><button class="ib" id="dnext">›</button><button class="ib" id="dclose" aria-label="Close">×</button></div></div><div class="db" id="dbody"></div></dialog>
+<dialog id="dlg" aria-labelledby="dtitle"><div class="dh"><span class="small" id="dcat"></span><div class="dnav"><span class="hint" aria-hidden="true">← → to browse</span><span class="cnt" id="dcnt"></span><button class="ib" id="dprev">‹</button><button class="ib" id="dnext">›</button><button class="ib" id="dclose" aria-label="Close">×</button></div></div><div class="db" id="dbody"></div><div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden><div class="lbbar"><span class="cnt" id="lbcnt"></span><div><button class="ib" id="lbprev" aria-label="Previous photo">‹</button><button class="ib" id="lbnext" aria-label="Next photo">›</button><button class="ib" id="lbclose" aria-label="Close photo viewer">×</button></div></div><div class="lbstage" id="lbstage"></div><p class="lbcap" id="lbcap"></p></div></dialog>
 
 <script>
 {
@@ -258,8 +342,11 @@ dt{color:var(--muted);padding-right:18px}
        pts = bullets; an entry starting with "## " becomes a subheading.
        spec = [label, value] rows; lead = the figure shown at the top of the detail view.
        cover = tile image (fit:1 for CAD/drawings on white, pos:"x% y%" to re-crop).
-       feat:1 = featured row. media: {s:"media/x.jpg",c:"caption"} for photos,
-       {v:"x.mp4",p:"poster.jpg"} for video; w:1 wide, f:1 drawing on white.
+       feat:1 = featured row; big:1 = large first tile in its group (bigc = a different photo for it).
+       dc = cover photo at the top of the detail view, {s,pos}; defaults to the tile image.
+       ks = three [number, label] stats shown with the title. pv = video that previews on hover.
+       media: {s:"media/x.jpg",c:"caption"} for photos, {v:"x.mp4",p:"poster.jpg"} for video;
+       k:1 key shot (shown larger), f:1 CAD/drawing/data (own section, on white), w:1 wide drawing.
    ===================================================================== */
 const FIGS=[
   ["+18%","first-pass yield on a 120-station Cybercab rear module line","Tesla","#tesla"],
@@ -321,7 +408,8 @@ const PROJS=[
     "Owned 49 in-line deep-learning vision inspections, with $356K estimated ramp savings, and trained 4+ engineers to deploy them",
     "Co-built a production yield dashboard across ~1,200 stations and built CyberCAD, a web 3D viewer of 62 Cybercab assemblies"],
    spec:[["Line","120-station rear module, Cybercab"],["First-pass yield","+18% after weld root cause"],["Trim deviation","10 mm → 0.5 mm off nominal"],["Trim fixture","48 h start to deployment, 120+ panels"],["Datum locators","A2 tool steel, heat-treated"],["Locator lead time","3 days CAD to shop"],["Decal fixtures","Every vehicle off the line"],["Vision inspections","49 owned, $356K est. ramp savings"]]},
-  {id:"bfr",grp:"motorsport",feat:1,ctx:"Berkeley Formula Racing",when:"Sep 2025 – present",cover:"media/bfr-testing-sunset.jpg",pos:"50% 70%",name:"Formula SAE fuel system and shifter test stand",
+  {id:"bfr",grp:"motorsport",feat:1,ctx:"Berkeley Formula Racing",when:"Sep 2025 – present",cover:"media/bfr-testing-sunset.jpg",pos:"50% 70%",dc:{s:"media/bfr-testing-sunset.jpg",pos:"50% 62%"},name:"Formula SAE fuel system and shifter test stand",
+   ks:[["10th","overall at FSAE Michigan 2026 (B26)"],["−75%","fuel system maintenance time"],["0.2 ms","coil timing error on the 40 ms command"]],
    sum:"Cut B26 fuel system service time 75%; now leading a bench test stand for the B27 pneumatic shifter.",
    text:"I'm on the engine and powertrain team for Berkeley's Formula SAE car, a KTM 450-powered open-wheeler running E85. The B26 car finished 10th overall and 2nd in the Cummins efficiency award at FSAE Michigan in May 2026. My work splits in two: the B26 fuel system, and the B27 shifter test stand I'm leading, which runs the pneumatic shifter off the car so we can see where the time goes in every shift and beat B26's 40 ms target.",
    fix:"The shifter's air lines burst after being taken apart and put back together too many times. For B27 I switched them to quick-disconnect fittings, the same approach as my fuel line redesign.",
@@ -338,8 +426,9 @@ const PROJS=[
     "## Next",
     "Designing a variable-length intake for B27"],
    spec:[["B26 result","10th overall, FSAE Michigan 2026"],["Shift baseline (B26)","40 ms target, 355 endurance shifts"],["Worst measured shift","6.65 ft-lb mean, 4–5 downshift"],["Air supply","68 ci / 4500 psi HPA tank, Ninja LPR"],["Valve","MAC 5/3, two 12 V coils"],["Actuator","1.5\" bore × 1.5\" stroke cylinder"],["Sensing","0–200 psi transducer; position and load cell planned"],["Controls","ESP32, MIC4427 + IRLZ44N coil drivers"]],
-   media:[{s:"media/shifter-system.jpg",c:"Power and system diagram: the stop switch cuts coil power in hardware, separate from the ESP32",f:1,w:1},{s:"media/shifter-pulse-test.jpg",c:"Dec 6, 2026 bench test: both coil outputs hold the 40 ms command within 0.2 ms. Command signal only, no valve connected",f:1,w:1},{s:"media/shifter-schematic.jpg",c:"Dec 2026: control board schematic in KiCad, Rev G draft",f:1,w:1},{s:"media/shifter-pcb.jpg",c:"Dec 2026: driver board render, not built yet",f:1},{s:"media/shifter-pcb-esp32.jpg",c:"Same board with the ESP32 in place",f:1},{s:"media/shifter-cad-concept.jpg",c:"Shifter stand CAD: air tank and regulator, MAC valve, cylinder and shift linkage",f:1},{s:"media/shifter-cad-linkage.jpg",c:"Shifter stand CAD: cylinder driving the shift lever through a rod end",f:1,w:1},{s:"media/shifter-bom.jpg",c:"Controller bill of materials, Rev D bench build",f:1,w:1},{s:"media/bfr-michigan.jpg",c:"B26 (car 118) in the paddock at FSAE Michigan, May 2026, wearing its 10th place overall sticker"},{s:"media/bfr-overhead.jpg",c:"Car 118 rolling out on the Michigan grounds"},{s:"media/bfr-testing-sunset.jpg",c:"Pre-competition shakedown on an airfield cone course"},{s:"media/bfr-testing.jpg",c:"Threading the cones during driver training"}]},
-  {id:"high-roller",grp:"robots",feat:1,ctx:"Combat Robotics at Berkeley",when:"Fall 2025",badge:"1st of 20, undefeated",cover:"media/highroller-cad.jpg",fit:1,name:"High Roller, 1-lb combat robot",
+   media:[{s:"media/shifter-system.jpg",c:"Power and system diagram: the stop switch cuts coil power in hardware, separate from the ESP32",f:1,w:1},{s:"media/shifter-pulse-test.jpg",c:"Dec 6, 2026 bench test: both coil outputs hold the 40 ms command within 0.2 ms. Command signal only, no valve connected",f:1,w:1},{s:"media/shifter-schematic.jpg",c:"Dec 2026: control board schematic in KiCad, Rev G draft",f:1,w:1},{s:"media/shifter-pcb.jpg",c:"Dec 2026: driver board render, not built yet",f:1},{s:"media/shifter-pcb-esp32.jpg",c:"Same board with the ESP32 in place",f:1},{s:"media/shifter-cad-concept.jpg",c:"Shifter stand CAD: air tank and regulator, MAC valve, cylinder and shift linkage",f:1},{s:"media/shifter-cad-linkage.jpg",c:"Shifter stand CAD: cylinder driving the shift lever through a rod end",f:1,w:1},{s:"media/shifter-bom.jpg",c:"Controller bill of materials, Rev D bench build",f:1,w:1},{s:"media/bfr-michigan.jpg",c:"B26 (car 118) in the paddock at FSAE Michigan, May 2026, wearing its 10th place overall sticker",k:1},{s:"media/bfr-testing-sunset.jpg",c:"Pre-competition shakedown on an airfield cone course"},{s:"media/bfr-overhead.jpg",c:"Car 118 rolling out on the Michigan grounds",k:1},{s:"media/bfr-testing.jpg",c:"Threading the cones during driver training"}]},
+  {id:"high-roller",grp:"robots",feat:1,ctx:"Combat Robotics at Berkeley",when:"Fall 2025",badge:"1st of 20, undefeated",cover:"media/highroller-cad.jpg",fit:1,pv:"media/highroller-final.mp4",name:"High Roller, 1-lb combat robot",
+   ks:[["1st / 20","undefeated in the antweight bracket"],["66 J","modeled weapon energy"],["69.6 m/s","weapon tip speed"]],
    sum:"3D-printed horizontal spinner, modeled at 66 J of weapon energy. Undefeated, 1st of 20.",
    text:"My 1-lb antweight: a 3D-printed horizontal spinner with a roulette-wheel shell weapon. It went through the November 2025 bracket undefeated and took 1st of 20 teams.",
    fix:"The front of the chassis blew apart during a match, so I reprinted it with a region of 100% infill there.",
@@ -355,32 +444,8 @@ const PROJS=[
     "## Result",
     "Undefeated through the bracket, 1st of 20"],
    spec:[["Class","1 lb antweight"],["Weapon","Horizontal shell spinner"],["Stored energy","66 J at 10,640 rpm (modeled)"],["Tip speed","69.6 m/s"],["Weapon MOI","1.06 × 10⁻⁴ kg·m²"],["Spin-up","90% energy in 0.42 s"],["Material","SuperPLA+"],["Result","1st of 20, undefeated"]],
-   media:[{s:"media/highroller-cad.jpg",c:"Onshape model: roulette-wheel shell spinner over a printed chassis",f:1},{s:"media/highroller-exploded.jpg",c:"Exploded assembly: shell weapon, outrunner, drive pods and side armor",f:1},{v:"media/highroller-final.mp4",p:"media/highroller-final-poster.jpg",c:"The final, cut to the winning exchange"},{s:"media/highroller-bench.jpg",c:"Competition day, Nov 2025: in the pits before the first match"},{s:"media/highroller-wrenching.jpg",c:"Wrenching between matches"}]},
-  {id:"e-bike",grp:"motorsport",ctx:"DR52, Irvine Valley College",when:"Fall 2023",cover:"media/ebike-lagoon.jpg",name:"Custom mid-drive e-bike",
-   sum:"1000 W mid-drive conversion, modeled in Inventor and built for $539.96.",
-   text:"Turned a used Fuji e-Nevada frame into a 1000 W mid-drive e-bike, modeled the whole bike in Inventor, then built it for $539.96 by hunting down secondhand parts.",
-   pts:["## Design decisions",
-    "Mid-drive instead of a hub motor: a Luna Bafang BBSHD (1000 W continuous, 1600 W peak, 150 N·m) on a Luna Wolf 52 V pack, so the motor drives through the rear cassette",
-    "Designed brake caliper spacers, a derailleur hanger, and a headset spacer and cap",
-    "## CAD",
-    "Parametric frame model and drawing in Inventor, with full assembly, exploded view and BOM",
-    "Reverse-engineered the battery pack and its magnetic mount in CAD",
-    "## Result",
-    "Built and riding for $539.96 in parts"],
-   media:[{s:"media/dr52-parametric.jpg",c:"Parametric frame sketch in Inventor",f:1},{s:"media/dr52-drawing.jpg",c:"Frame drawing",f:1},{s:"media/dr52-hanger.jpg",c:"Custom derailleur hanger",f:1},{s:"media/dr52-headset-cap.jpg",c:"Custom headset cap",f:1},{s:"media/dr52-caliper-mount.jpg",c:"Brake caliper adapter"},{s:"media/dr52-battery.jpg",c:"Reverse-engineered Luna Wolf battery and magnetic mount",f:1},{s:"media/dr52-exploded.jpg",c:"Exploded assembly",f:1},{s:"media/dr52-render-front.jpg",c:"Full bike rendered in Inventor"},{s:"media/dr52-render-rear.jpg",c:"Render: drive side, BBSHD and rear derailleur"},{s:"media/dr52-render-side.jpg",c:"Render: non-drive side"},{s:"media/dr52-render-low.jpg",c:"Render: Luna pack on the down tube"},{s:"media/ebike-trail.jpg",c:"Jan 2024: first trail ride"},{s:"media/ebike-lagoon.jpg",c:"The finished build"},{s:"media/ebike-bridge.jpg",c:"Riding along the bay"}]},
-  {id:"rc-car",grp:"motorsport",ctx:"IVC Robotics Club",when:"2023 – 2024",cover:"media/rc-finished.jpg",pos:"50% 60%",name:"3D-printed LiDAR RC car",
-   sum:"Consumer RC car reverse-engineered into a fully printable chassis, with LiDAR and FPV.",
-   text:"Reverse-engineered a consumer RC car in SolidWorks into a fully 3D-printable chassis, then added a LiDAR so it could map the track.",
-   pts:["## Build",
-    "Printed chassis, suspension arms and wing, with a clear acrylic top plate over the electronics",
-    "Oil shocks on printed double-wishbone suspension",
-    "## Electronics",
-    "RPLIDAR on top, Arduino Uno for control, brushless ESC and a 20 kg digital servo for steering",
-    "FPV camera so it can be driven from goggles",
-    "## Result",
-    "Drove FPV indoors and out, and raced other club cars"],
-   media:[{s:"media/rc-suspension-cad.jpg",c:"Front suspension in CAD: double wishbones, coilovers and printed uprights",f:1},{s:"media/rc-mount-cad.jpg",c:"A printed part next to its CAD model"},{s:"media/rc-top.jpg",c:"Apr 2024: electronics under the acrylic top plate"},{s:"media/rc-front.jpg",c:"Front suspension and steering linkage"},{s:"media/rc-front-bench.jpg",c:"Front end: printed arms, oil shocks and bumper"},{s:"media/rc-steer.jpg",c:"Steering at full lock"},{s:"media/rc-servo.jpg",c:"20 kg servo driving the steering link"},{v:"media/rc-hallway.mp4",p:"media/rc-hallway-poster.jpg",c:"First drive in the hallway"},{s:"media/rc-finished.jpg",c:"May 2024: finished, with the printed wing and FPV camera"},{v:"media/rc-driving.mp4",p:"media/rc-driving-poster.jpg",c:"Driving FPV"},{v:"media/rc-onboard.mp4",p:"media/rc-onboard-poster.jpg",c:"Driving outside"},{v:"media/rc-racing.mp4",p:"media/rc-racing-poster.jpg",c:"Racing other club cars"}]},
-  {id:"gti",grp:"motorsport",ctx:"Personal build · SCCA autocross",when:"2022 – present",cover:"media/gti-sunset.jpg",name:"2002 GTI autocross build",
+   media:[{s:"media/highroller-cad.jpg",c:"Onshape model: roulette-wheel shell spinner over a printed chassis",f:1},{s:"media/highroller-exploded.jpg",c:"Exploded assembly: shell weapon, outrunner, drive pods and side armor",f:1},{v:"media/highroller-final.mp4",p:"media/highroller-final-poster.jpg",c:"The final, cut to the winning exchange",k:1},{s:"media/highroller-bench.jpg",c:"Competition day, Nov 2025: in the pits before the first match"},{s:"media/highroller-wrenching.jpg",c:"Wrenching between matches"}]},
+  {id:"gti",grp:"motorsport",ctx:"Personal build · SCCA autocross",when:"2022 – present",cover:"media/gti-sunset.jpg",big:1,dc:{s:"media/gti-sunset.jpg",pos:"50% 65%"},pv:"media/gti-autocross.mp4",name:"2002 GTI autocross build",
    sum:"My 1.8T Golf, torn down and rebuilt in the garage, now running SCCA autocross.",
    text:"My Rave Green 2002 Golf GTI 1.8T, which I'm building into an autocross car and run at SCCA events. I do the work myself in the garage, from pulling the cylinder head to tearing down the gearbox.",
    pts:["## Engine",
@@ -391,8 +456,34 @@ const PROJS=[
     "Pulled the transmission, cleaned the case and went through the gears and shift mechanism",
     "## Result",
     "Back on the road in May 2023 after the head and gearbox work; now runs SCCA autocross"],
-   media:[{s:"media/gti-trans-out.jpg",c:"Oct 2022: transmission out of the car"},{s:"media/gti-trans-shift.jpg",c:"Shift mechanism, mid-teardown"},{s:"media/gti-trans-gears.jpg",c:"Gear stack out of the case"},{s:"media/gti-trans-clean.jpg",c:"Case cleaned for reassembly"},{s:"media/gti-valve-cover.jpg",c:"Jan 2023: valve cover stripped and refinished"},{s:"media/gti-head-valves.jpg",c:"Mar 2023: head off, valves and combustion chambers"},{s:"media/gti-pistons.jpg",c:"Piston crowns with the head off"},{s:"media/gti-cams.jpg",c:"Cams and bearing caps back in"},{s:"media/gti-me-head.jpg",c:"Reassembling the head"},{s:"media/gti-street.jpg",c:"May 2023: back on the road"},{s:"media/gti-bay.jpg",c:"Engine bay with front-mount intercooler piping and silicone intake"},{v:"media/gti-autocross.mp4",p:"media/gti-autocross-poster.jpg",c:"On course at an SCCA autocross"},{v:"media/gti-exhaust.mp4",p:"media/gti-exhaust-poster.jpg",c:"Exhaust check"},{s:"media/gti-sunset.jpg",c:"Rave Green on black wheels"}]},
-  {id:"hammersaw",grp:"robots",ctx:"Combat Robotics at Berkeley",when:"2026",cover:"media/hammersaw-cad-iso.jpg",fit:1,name:"M.O., 3-lb hammer saw robot",
+   media:[{s:"media/gti-night.jpg",c:"Rave Green under the streetlights",k:1},{s:"media/gti-head-valves.jpg",c:"Mar 2023: head off, valves and combustion chambers",k:1},{s:"media/gti-trans-gears.jpg",c:"Gear stack out of the case"},{v:"media/gti-autocross.mp4",p:"media/gti-autocross-poster.jpg",c:"On course at an SCCA autocross",k:1},{s:"media/gti-trans-out.jpg",c:"Oct 2022: transmission out of the car"},{s:"media/gti-trans-shift.jpg",c:"Shift mechanism, mid-teardown"},{s:"media/gti-trans-clean.jpg",c:"Case cleaned for reassembly"},{s:"media/gti-valve-cover.jpg",c:"Jan 2023: valve cover stripped and refinished"},{s:"media/gti-pistons.jpg",c:"Piston crowns with the head off"},{s:"media/gti-cams.jpg",c:"Cams and bearing caps back in"},{s:"media/gti-me-head.jpg",c:"Reassembling the head"},{s:"media/gti-street.jpg",c:"May 2023: back on the road"},{s:"media/gti-bay.jpg",c:"Engine bay with front-mount intercooler piping and silicone intake"},{v:"media/gti-exhaust.mp4",p:"media/gti-exhaust-poster.jpg",c:"Exhaust check"},{s:"media/gti-sunset.jpg",c:"Rave Green on black wheels"}]},
+  {id:"e-bike",grp:"motorsport",ctx:"DR52, Irvine Valley College",when:"Fall 2023",cover:"media/ebike-lagoon.jpg",dc:{s:"media/ebike-lagoon.jpg",pos:"50% 60%"},name:"Custom mid-drive e-bike",
+   ks:[["1000 W","mid-drive, 150 N·m peak"],["$539.96","total build cost"],["52 V","Luna Wolf pack"]],
+   sum:"1000 W mid-drive conversion, modeled in Inventor and built for $539.96.",
+   text:"Turned a used Fuji e-Nevada frame into a 1000 W mid-drive e-bike, modeled the whole bike in Inventor, then built it for $539.96 by hunting down secondhand parts.",
+   pts:["## Design decisions",
+    "Mid-drive instead of a hub motor: a Luna Bafang BBSHD (1000 W continuous, 1600 W peak, 150 N·m) on a Luna Wolf 52 V pack, so the motor drives through the rear cassette",
+    "Designed brake caliper spacers, a derailleur hanger, and a headset spacer and cap",
+    "## CAD",
+    "Parametric frame model and drawing in Inventor, with full assembly, exploded view and BOM",
+    "Reverse-engineered the battery pack and its magnetic mount in CAD",
+    "## Result",
+    "Built and riding for $539.96 in parts"],
+   media:[{s:"media/dr52-parametric.jpg",c:"Parametric frame sketch in Inventor",f:1},{s:"media/dr52-drawing.jpg",c:"Frame drawing",f:1},{s:"media/dr52-hanger.jpg",c:"Custom derailleur hanger",f:1},{s:"media/dr52-headset-cap.jpg",c:"Custom headset cap",f:1},{s:"media/dr52-caliper-mount.jpg",c:"Brake caliper adapter"},{s:"media/dr52-battery.jpg",c:"Reverse-engineered Luna Wolf battery and magnetic mount",f:1},{s:"media/dr52-exploded.jpg",c:"Exploded assembly",f:1},{s:"media/ebike-bridge.jpg",c:"Riding along the bay",k:1},{s:"media/ebike-trail.jpg",c:"Jan 2024: first trail ride"},{s:"media/ebike-lagoon.jpg",c:"The finished build"},{s:"media/dr52-render-rear.jpg",c:"Render: drive side, BBSHD and rear derailleur",k:1},{s:"media/dr52-render-front.jpg",c:"Full bike rendered in Inventor"},{s:"media/dr52-render-side.jpg",c:"Render: non-drive side"},{s:"media/dr52-render-low.jpg",c:"Render: Luna pack on the down tube"}]},
+  {id:"rc-car",grp:"motorsport",ctx:"IVC Robotics Club",when:"2023 – 2024",cover:"media/rc-finished.jpg",pos:"50% 60%",pv:"media/rc-racing.mp4",name:"3D-printed LiDAR RC car",
+   sum:"Consumer RC car reverse-engineered into a fully printable chassis, with LiDAR and FPV.",
+   text:"Reverse-engineered a consumer RC car in SolidWorks into a fully 3D-printable chassis, then added a LiDAR so it could map the track.",
+   pts:["## Build",
+    "Printed chassis, suspension arms and wing, with a clear acrylic top plate over the electronics",
+    "Oil shocks on printed double-wishbone suspension",
+    "## Electronics",
+    "RPLIDAR on top, Arduino Uno for control, brushless ESC and a 20 kg digital servo for steering",
+    "FPV camera so it can be driven from goggles",
+    "## Result",
+    "Drove FPV indoors and out, and raced other club cars"],
+   media:[{s:"media/rc-suspension-cad.jpg",c:"Front suspension in CAD: double wishbones, coilovers and printed uprights",f:1},{s:"media/rc-finished.jpg",c:"May 2024: finished, with the printed wing and FPV camera",k:1},{v:"media/rc-racing.mp4",p:"media/rc-racing-poster.jpg",c:"Racing other club cars"},{s:"media/rc-mount-cad.jpg",c:"A printed part next to its CAD model"},{s:"media/rc-top.jpg",c:"Apr 2024: electronics under the acrylic top plate"},{s:"media/rc-front.jpg",c:"Front suspension and steering linkage"},{s:"media/rc-front-bench.jpg",c:"Front end: printed arms, oil shocks and bumper"},{s:"media/rc-steer.jpg",c:"Steering at full lock"},{s:"media/rc-servo.jpg",c:"20 kg servo driving the steering link"},{v:"media/rc-hallway.mp4",p:"media/rc-hallway-poster.jpg",c:"First drive in the hallway"},{v:"media/rc-driving.mp4",p:"media/rc-driving-poster.jpg",c:"Driving FPV"},{v:"media/rc-onboard.mp4",p:"media/rc-onboard-poster.jpg",c:"Driving outside"}]},
+  {id:"hammersaw",grp:"robots",ctx:"Combat Robotics at Berkeley",when:"2026",cover:"media/hammersaw-cad-iso.jpg",fit:1,dc:{s:"media/hammersaw-forks.jpg",pos:"50% 55%"},pv:"media/hammersaw-arena.mp4",name:"M.O., 3-lb hammer saw robot",
+   ks:[["2.467 lb","at weigh-in, 3-lb class"],["2300 KV","outrunner on a belt-driven hammer"],["PA-CF","gearbox printed on my Voron"]],
    sum:"Belt-driven hammer saw with a PA-CF gearbox, weighing in at 2.467 lb for the 3-lb class.",
    text:"My current 3-lb class combat robot, designed from scratch: a belt-driven hammer saw arm with wedgelet forks up front, built light enough to weigh in at 2.467 lb.",
    lead:{s:"media/hammersaw-cad-iso.jpg",c:"Onshape model: hammer arm, belt drive and forks on the front, between the side pods"},
@@ -402,11 +493,11 @@ const PROJS=[
     "Materials chosen per part: SR500 weapon, Tegris top and bottom plates, HDPE, TPU, nylon hubs and urethane wheels",
     "## Result",
     "Weighs in at 2.467 lb, under the 3-lb limit"],
-   media:[{s:"media/hammersaw-cad-side.jpg",c:"Onshape model, side view",f:1,w:1},{s:"media/voron-pacf-gearbox.jpg",c:"Hammer gearbox housing straight off the Voron, printed in PA-CF"},{s:"media/hammersaw-forks.jpg",c:"Wedgelet forks up front, belt-driven hammer arm behind"},{s:"media/hammersaw-shop.jpg",c:"On the bench in the club shop"},{s:"media/hammersaw-scale.jpg",c:"Weigh-in: 2.467 lb"},{v:"media/hammersaw-arena.mp4",p:"media/hammersaw-arena-poster.jpg",c:"First drive in the test box"}]},
-  {id:"wall-climber",grp:"robots",ctx:"ENGR 7, Irvine Valley College",when:"Spring 2023",cover:"media/wall-render.jpg",fit:1,name:"Wall-climbing robot",
+   media:[{s:"media/hammersaw-cad-side.jpg",c:"Onshape model, side view",f:1,w:1},{s:"media/voron-pacf-gearbox.jpg",c:"Hammer gearbox housing straight off the Voron, printed in PA-CF"},{s:"media/hammersaw-forks.jpg",c:"Wedgelet forks up front, belt-driven hammer arm behind",k:1},{s:"media/hammersaw-shop.jpg",c:"On the bench in the club shop"},{s:"media/hammersaw-scale.jpg",c:"Weigh-in: 2.467 lb"},{v:"media/hammersaw-arena.mp4",p:"media/hammersaw-arena-poster.jpg",c:"First drive in the test box"}]},
+  {id:"wall-climber",grp:"robots",ctx:"ENGR 7, Irvine Valley College",when:"Spring 2023",cover:"media/wall-render.jpg",fit:1,dc:{s:"media/wall-built.jpg",pos:"50% 50%"},pv:"media/wall-climbing.mp4",name:"Wall-climbing robot",
+   ks:[["670 g","against a 1,250 g limit"],["$133.90","in parts, under a $150 cap"],["μs ≈ 0.67","from a 34° tilt test"]],
    sum:"Prop-suction robot that drives up walls: 670 g against a 1,250 g limit, tilt-tested for friction.",
    text:"An RC robot that drives on floors and up walls. An open propeller under the chassis pulls air through a narrow gap, and the pressure drop holds the robot against the wall while holonomic omni wheels drive it in any direction.",
-   lead:{s:"media/wall-built.jpg",c:"The finished robot: X-drive omni wheels around the prop shroud",ph:1},
    pts:["## Requirements",
     "Mass under 1,250 g and parts under $150",
     "## Design decisions",
@@ -420,19 +511,9 @@ const PROJS=[
     "670 g and $133.90 in parts, both inside the limits. It climbed the wall, but traction was inconsistent",
     "What I'd change: omni wheels need even contact pressure, which a single suction point doesn't give"],
    spec:[["Mass","670 g (limit 1,250 g)"],["Cost","$133.90 (cap $150)"],["Drive","X-drive, 4 omni wheels"],["Suction","2208 1900 KV open prop"],["Inlet gap","15 → 7.5 mm"],["Static friction","μs ≈ 0.67 (slip at 34°)"]],
-   media:[{s:"media/wall-render.jpg",c:"CAD assembly",f:1},{s:"media/wall-exploded.jpg",c:"Exploded view with the bill of materials",f:1},{s:"media/wall-laser-frame.jpg",c:"Laser-cut acrylic frame",f:1},{s:"media/wall-tilt-test.jpg",c:"Tilt test for static friction: slip at 34°"},{s:"media/wall-built-2.jpg",c:"Omni wheels and prop shroud"},{v:"media/wall-climbing.mp4",p:"media/wall-climbing-poster.jpg",c:"Climbing the test wall"}]},
-  {id:"custom-printer",grp:"printing",ctx:"Personal build",when:"Jul 2024 – Aug 2025",cover:"media/custom-finished.jpg",pos:"50% 55%",name:"Scratch-built FDM 3D printer",
-   sum:"Designed from scratch: Klipper's input shaper rates it for 140% more acceleration than a $1,300 machine.",
-   text:"A printer I designed and built from scratch to outperform commercial machines in its price class. I started by modding my first bed-slinger, then stripped it for parts to keep the build cheap.",
-   pts:["## Design decisions",
-    "Toolhead designed in CAD for center of mass and stiffness under jerk loads, with a custom accelerometer mount for resonance testing",
-    "Frame from 6061 aluminum 2020 extrusions and printed parts, with a cross gantry and triple lead-screw Z",
-    "Part cooling from 8.7 CFM blowers",
-    "## Test",
-    "Klipper's input shaper recommends a max acceleration 140% higher than it does for a $1,300-class commercial printer",
-    "Klippain vibration test: 32% lower vibration power density than the stock toolhead it replaced"],
-   media:[{s:"media/first-printer.jpg",c:"Where it started: my modded first printer, later stripped for parts to build this one"},{s:"media/custom-parts-kit.jpg",c:"Every printed part and all the hardware, laid out before assembly"},{s:"media/custom-build-frame.jpg",c:"Jun 2024: 2020 extrusion frame and bed arms"},{s:"media/custom-build-gantry.jpg",c:"Jul 2024: cross gantry and triple lead-screw Z"},{s:"media/custom-mainboard.jpg",c:"First wiring pass on the BTT mainboard"},{s:"media/custom-extruder.jpg",c:"Extruder assembly"},{s:"media/custom-back.jpg",c:"Sep 2024: electronics bay on the back, with the Pi and PSU"},{s:"media/custom-finished.jpg",c:"Dec 2024: finished printer"},{s:"media/custom-extruder-mounted.jpg",c:"Extruder and part-cooling ducts on the toolhead"},{v:"media/custom-printer.mp4",p:"media/custom-printer-poster.jpg",c:"Walkaround, then a close-up of the custom accelerometer mount on the toolhead"},{v:"media/custom-printing.mp4",p:"media/custom-printing-poster.jpg",c:"Printing a test part"},{s:"media/custom-printer-toolhead.jpg",c:"Toolhead mid-print"}]},
-  {id:"voron",grp:"printing",ctx:"Personal build",when:"2025 – present",cover:"media/voron-side.jpg",pos:"50% 45%",name:"Voron 2.4 build and upgrades",
+   media:[{s:"media/wall-built.jpg",c:"The finished robot: X-drive omni wheels around the prop shroud"},{s:"media/wall-render.jpg",c:"CAD assembly",f:1},{s:"media/wall-exploded.jpg",c:"Exploded view with the bill of materials",f:1},{s:"media/wall-laser-frame.jpg",c:"Laser-cut acrylic frame",f:1},{s:"media/wall-tilt-test.jpg",c:"Tilt test for static friction: slip at 34°"},{s:"media/wall-built-2.jpg",c:"Omni wheels and prop shroud"},{v:"media/wall-climbing.mp4",p:"media/wall-climbing-poster.jpg",c:"Climbing the test wall",k:1}]},
+  {id:"voron",grp:"printing",ctx:"Personal build",when:"2025 – present",cover:"media/voron-side.jpg",pos:"50% 45%",big:1,bigc:"media/hero.jpg",bigpos:"50% 50%",dc:{s:"media/hero.jpg",pos:"62% 50%"},pv:"media/voron-printing.mp4",name:"Voron 2.4 build and upgrades",
+   ks:[["60 °C","heated chamber for PA-CF"],["+58%","part cooling with the A4T toolhead"],["1 cable","to the toolhead over CAN bus"]],
    sum:"Enclosed CoreXY from a hardware kit, upgraded with a CAN toolhead and a 60 °C chamber for PA-CF.",
    text:"An enclosed CoreXY printer I built from a hardware-only kit in early 2025 and have kept upgrading since. It holds a 60 °C chamber for engineering plastics, so it makes most of my structural parts, like the PA-CF gearbox in M.O.",
    fix:"The gantry came out skewed after assembly, so I diagnosed the skew and re-squared it before tuning.",
@@ -446,8 +527,21 @@ const PROJS=[
     "Klipper and Mainsail, tuned with input shaping for high speed without ringing",
     "Currently upgrading to a Monolith gantry"],
    spec:[["Hotend","350 °C"],["Bed","110 °C, AC heater on SSR"],["Chamber","60 °C, carbon filtered"],["Controller","BTT Manta M8P + CB1"],["Toolhead board","EBB36 over CAN bus"],["Toolhead","A4T"],["Leveling","Cartographer eddy-current probe"],["Firmware","Klipper, Mainsail, input shaping"]],
-   media:[{s:"media/voron-build-bare.jpg",c:"Jan 2025: frame squared and bed installed"},{s:"media/voron-build-din.jpg",c:"Base wiring: PSU, SSR and DIN rail"},{s:"media/voron-build-gantry-in.jpg",c:"Gantry and Z drives in"},{s:"media/voron-electronics.jpg",c:"Finished electronics bay: Manta M8P, TMC2209 drivers, Mean Well PSU and labeled wiring"},{s:"media/voron-done-angle.jpg",c:"Feb 2025: finished and enclosed"},{s:"media/voron-shaper.jpg",c:"Input shaper settings in printer.cfg: 86 Hz 3hump_ei on X, 34 Hz MZV on Y"},{v:"media/voron-printing.mp4",p:"media/voron-printing-poster.jpg",c:"Running a full plate"},{s:"media/voron-build-toolhead-wip.jpg",c:"Jun 2025: building the A4T toolhead, fans not yet fitted"},{s:"media/voron-build-toolboard.jpg",c:"Wiring the CAN toolhead board into the A4T"},{s:"media/voron-build-toolhead.jpg",c:"A4T toolhead finished, fans and LEDs in"},{s:"media/voron-cube.jpg",c:"Sep 2025: calibration cube printed with the A4T"},{s:"media/voron-pacf-gearbox.jpg",c:"PA-CF gearbox housing for M.O., printed in the heated chamber"}]},
+   media:[{s:"media/voron-side.jpg",c:"Finished and enclosed, chamber lights on",k:1},{s:"media/voron-front.jpg",c:"Front view: toolhead over the bed, touchscreen below"},{v:"media/voron-printing.mp4",p:"media/voron-printing-poster.jpg",c:"Running a full plate"},{s:"media/voron-electronics.jpg",c:"Finished electronics bay: Manta M8P, TMC2209 drivers, Mean Well PSU and labeled wiring",k:1},{s:"media/voron-build-bare.jpg",c:"Jan 2025: frame squared and bed installed"},{s:"media/voron-build-din.jpg",c:"Base wiring: PSU, SSR and DIN rail"},{s:"media/voron-build-gantry-in.jpg",c:"Gantry and Z drives in"},{s:"media/voron-done-angle.jpg",c:"Feb 2025: finished and enclosed"},{s:"media/voron-shaper.jpg",c:"Input shaper settings in printer.cfg: 86 Hz 3hump_ei on X, 34 Hz MZV on Y",f:1},{s:"media/voron-build-toolhead-wip.jpg",c:"Jun 2025: building the A4T toolhead, fans not yet fitted"},{s:"media/voron-build-toolboard.jpg",c:"Wiring the CAN toolhead board into the A4T"},{s:"media/voron-build-toolhead.jpg",c:"A4T toolhead finished, fans and LEDs in"},{s:"media/voron-cube.jpg",c:"Sep 2025: calibration cube printed with the A4T"},{s:"media/voron-pacf-gearbox.jpg",c:"PA-CF gearbox housing for M.O., printed in the heated chamber"}]},
+  {id:"custom-printer",grp:"printing",ctx:"Personal build",when:"Jul 2024 – Aug 2025",cover:"media/custom-finished.jpg",pos:"50% 55%",dc:{s:"media/custom-finished.jpg",pos:"50% 50%"},name:"Scratch-built FDM 3D printer",
+   ks:[["+140%","recommended max acceleration vs a $1,300-class printer"],["−32%","vibration power density vs the stock toolhead"],["8.7 CFM","part cooling blowers"]],
+   sum:"Designed from scratch: Klipper's input shaper rates it for 140% more acceleration than a $1,300 machine.",
+   text:"A printer I designed and built from scratch to outperform commercial machines in its price class. I started by modding my first bed-slinger, then stripped it for parts to keep the build cheap.",
+   pts:["## Design decisions",
+    "Toolhead designed in CAD for center of mass and stiffness under jerk loads, with a custom accelerometer mount for resonance testing",
+    "Frame from 6061 aluminum 2020 extrusions and printed parts, with a cross gantry and triple lead-screw Z",
+    "Part cooling from 8.7 CFM blowers",
+    "## Test",
+    "Klipper's input shaper recommends a max acceleration 140% higher than it does for a $1,300-class commercial printer",
+    "Klippain vibration test: 32% lower vibration power density than the stock toolhead it replaced"],
+   media:[{s:"media/first-printer.jpg",c:"Where it started: my modded first printer, later stripped for parts to build this one"},{s:"media/custom-parts-kit.jpg",c:"Every printed part and all the hardware, laid out before assembly"},{s:"media/custom-build-frame.jpg",c:"Jun 2024: 2020 extrusion frame and bed arms"},{s:"media/custom-build-gantry.jpg",c:"Jul 2024: cross gantry and triple lead-screw Z"},{s:"media/custom-mainboard.jpg",c:"First wiring pass on the BTT mainboard"},{s:"media/custom-extruder.jpg",c:"Extruder assembly"},{s:"media/custom-back.jpg",c:"Sep 2024: electronics bay on the back, with the Pi and PSU"},{s:"media/custom-finished.jpg",c:"Dec 2024: finished printer",k:1},{s:"media/custom-extruder-mounted.jpg",c:"Extruder and part-cooling ducts on the toolhead"},{v:"media/custom-printer.mp4",p:"media/custom-printer-poster.jpg",c:"Walkaround, then a close-up of the custom accelerometer mount on the toolhead"},{v:"media/custom-printing.mp4",p:"media/custom-printing-poster.jpg",c:"Printing a test part"},{s:"media/custom-printer-toolhead.jpg",c:"Toolhead mid-print"}]},
   {id:"can-crusher",grp:"design",ctx:"ENGR 83, Irvine Valley College",when:"Summer 2024",cover:"media/e83-assembly-drawing.jpg",fit:1,name:"Wall-mounted can crusher",
+   ks:[["4.77:1","linkage mechanical advantage"],["≈ $19","unit cost vs $21.63 retail"],["1/8 in","steel sheet throughout"]],
    sum:"SolidWorks design with a 4.77:1 linkage, costed at about $19 against a $21.63 retail unit.",
    text:"Designed a can crusher from scratch in SolidWorks to beat a $21.63 store-bought model on cost, durability and looks.",
    pts:["## Design",
@@ -457,7 +551,7 @@ const PROJS=[
     "## Cost",
     "About $19 per unit to manufacture against $21.63 retail; the cost model only turns a profit when raw stock is bought for 600+ units"],
    media:[{s:"media/e83-assembly-drawing.jpg",c:"Assembly drawing with BOM",f:1,w:1},{s:"media/e83-body-drawing.jpg",c:"Main body drawing",f:1},{s:"media/e83-linkage-drawing.jpg",c:"Linkage arm drawing",f:1},{s:"media/e83-top-plate-drawing.jpg",c:"Top plate and handle drawing",f:1},{s:"media/e83-render.jpg",c:"Assembled model",f:1}]},
-  {id:"downwind",grp:"design",ctx:"Personal build",when:"",cover:"media/ddwfttw-treadmill-poster.jpg",name:"Downwind faster than the wind cart",
+  {id:"downwind",grp:"design",ctx:"Personal build",when:"",cover:"media/ddwfttw-treadmill-poster.jpg",dc:{s:"media/ddwfttw-3187.jpg",pos:"50% 50%"},pv:"media/ddwfttw-treadmill.mp4",name:"Downwind faster than the wind cart",
    sum:"Propeller cart that outruns the wind pushing it, tested on a treadmill with a spring scale.",
    text:"A propeller cart built to travel downwind faster than the wind pushing it. The wheels drive the propeller, so the faster it rolls, the more thrust it makes.",
    pts:["## Build",
@@ -467,7 +561,7 @@ const PROJS=[
     "On a treadmill, the moving belt stands in for ground passing under a tailwind; a spring scale measures how hard the cart pulls forward against it",
     "## Result",
     "Held on the moving belt, the cart pulls forward against the spring scale: with the air still and the ground moving, that means it would keep accelerating past wind speed"],
-   media:[{v:"media/ddwfttw-treadmill.mp4",p:"media/ddwfttw-treadmill-poster.jpg",c:"On the belt, pulling forward against the spring scale"},{s:"media/ddwfttw-3187.jpg",c:"Rear axle driving the prop shaft through printed bevel gears"},{s:"media/ddwfttw-3188.jpg",c:"Propeller mount, wheels and carbon-fiber frame rods"},{s:"media/ddwfttw-3186.jpg",c:"Treadmill test rig with the spring scale"}]},
+   media:[{v:"media/ddwfttw-treadmill.mp4",p:"media/ddwfttw-treadmill-poster.jpg",c:"On the belt, pulling forward against the spring scale",k:1},{s:"media/ddwfttw-3187.jpg",c:"Rear axle driving the prop shaft through printed bevel gears"},{s:"media/ddwfttw-3188.jpg",c:"Propeller mount, wheels and carbon-fiber frame rods"},{s:"media/ddwfttw-3186.jpg",c:"Treadmill test rig with the spring scale"}]},
   {id:"extrusion",grp:"design",ctx:"Thermodynamics, UC Berkeley",when:"Fall 2025",cover:"media/thermo-hotend-cv.jpg",fit:1,name:"Extrusion losses in print farms",
    sum:"Thermodynamics final project: where the energy goes when a print farm melts plastic.",
    text:"A thermodynamics final project on where the energy goes when a print farm melts plastic.",
@@ -482,6 +576,9 @@ const SKILLS=[
 ];
 const EDU=[["University of California, Berkeley","B.S. Mechanical Engineering · expected May 2028","GPA 3.9. Thermodynamics, fluid mechanics, dynamics, solid mechanics, manufacturing and design, materials, circuits."],["Irvine Valley College","A.S. Mechanical Engineering · 2022 – 2025","GPA 4.0. Baja SAE suspension lead, Robotics Club vice president."]];
 
+/* width / height of each image, so galleries can lay out before photos load. Missing entries default to 4:3. */
+const AR={"bfr-michigan":0.75,"bfr-overhead":1.75,"bfr-testing":0.75,"bfr-testing-sunset":0.75,"custom-back":0.75,"custom-build-frame":0.75,"custom-build-gantry":0.75,"custom-extruder":0.75,"custom-extruder-mounted":0.75,"custom-finished":0.75,"custom-mainboard":0.75,"custom-parts-kit":1.33,"custom-printer-poster":0.56,"custom-printer-toolhead":0.56,"custom-printing-poster":0.56,"ddwfttw-3186":0.75,"ddwfttw-3187":0.75,"ddwfttw-3188":0.75,"ddwfttw-treadmill-poster":1.78,"dr52-battery":1.74,"dr52-caliper-mount":0.97,"dr52-drawing":1.41,"dr52-exploded":1.42,"dr52-hanger":0.66,"dr52-headset-cap":0.78,"dr52-parametric":1.48,"dr52-render-front":1.08,"dr52-render-low":1.12,"dr52-render-rear":1.28,"dr52-render-side":1.22,"e83-assembly-drawing":1.3,"e83-body-drawing":1.29,"e83-linkage-drawing":1.3,"e83-render":0.65,"e83-top-plate-drawing":1.3,"ebike-bridge":1.33,"ebike-lagoon":1.33,"ebike-trail":1.33,"first-printer":0.75,"gti-autocross-poster":1.78,"gti-bay":1.33,"gti-cams":0.75,"gti-exhaust-poster":3.1,"gti-head-valves":1.33,"gti-me-head":0.75,"gti-night":1.33,"gti-pistons":0.75,"gti-street":0.59,"gti-sunset":1.33,"gti-trans-clean":0.75,"gti-trans-gears":0.75,"gti-trans-out":0.75,"gti-trans-shift":0.75,"gti-valve-cover":1.33,"hammersaw-arena-poster":0.56,"hammersaw-cad-iso":1.35,"hammersaw-cad-side":2.87,"hammersaw-forks":0.75,"hammersaw-scale":0.75,"hammersaw-shop":0.75,"hero":1.0,"highroller-bench":0.75,"highroller-cad":1.62,"highroller-exploded":0.88,"highroller-final-poster":1.78,"highroller-spinup":1.11,"highroller-wrenching":0.67,"rc-driving-poster":1.78,"rc-finished":0.75,"rc-front":1.33,"rc-front-bench":1.33,"rc-hallway-poster":0.56,"rc-mount-cad":0.75,"rc-onboard-poster":1.77,"rc-racing-poster":1.77,"rc-servo":0.75,"rc-steer":0.75,"rc-suspension-cad":1.78,"rc-top":1.33,"shifter-bom":2.0,"shifter-cad-concept":0.94,"shifter-cad-linkage":1.82,"shifter-pcb":1.37,"shifter-pcb-esp32":1.37,"shifter-pulse-test":1.78,"shifter-schematic":1.55,"shifter-system":1.55,"shifter-torque":2.08,"thermo-hotend-cv":0.77,"voron-build-bare":1.33,"voron-build-din":0.75,"voron-build-gantry-in":0.75,"voron-build-toolboard":0.75,"voron-build-toolhead":0.75,"voron-build-toolhead-wip":0.75,"voron-cube":0.75,"voron-done-angle":0.75,"voron-electronics":0.75,"voron-front":0.75,"voron-pacf-gearbox":0.75,"voron-printing-poster":0.56,"voron-shaper":0.75,"voron-side":0.75,"wall-built":1.33,"wall-built-2":1.33,"wall-climbing-poster":1.78,"wall-exploded":0.97,"wall-laser-frame":1.0,"wall-render":1.18,"wall-tilt-test":0.75};
+
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -492,71 +589,98 @@ const isProj=h=>!!byId[String(h).replace(/^#/,"")];
 $("figs").innerHTML=FIGS.map(([b,s,w,h])=>`<a class="fig" href="${h}"><b>${esc(b)}</b><p>${esc(s)}</p><small>${esc(w)} →</small></a>`).join("");
 $("pintro").textContent=`${PROJS.length} projects, from Tesla production fixtures to a 1-lb champion combat robot. Each one opens to the design decisions, test data and photos.`;
 
-const cover=(p,feat)=>{
-  if(p.cover&&typeof p.cover==="object"){const c=p.cover;
+const cover=(p,feat,src,pos)=>{
+  if(!src&&p.cover&&typeof p.cover==="object"){const c=p.cover;
     const arr=`<svg class="arr" viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h40M32 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     return `<div class="spec"><span class="lbl">${esc(p.ctx)} · Cybercab</span><div><div class="big"><span>${esc(c.from)}</span>${arr}<span>${esc(c.to)}</span></div><div class="cap">${esc(c.cap)}</div></div><ul>${c.stats.map(([n,l])=>`<li><b>${esc(n)}</b>${esc(l)}</li>`).join("")}</ul></div>`;}
-  return `<img src="${p.cover}" alt="" ${feat?'fetchpriority="low"':'loading="lazy"'} decoding="async"${p.fit?' class="fit"':""}${p.pos?` style="object-position:${p.pos}"`:""}>`;
+  const fit=p.fit&&!src;pos=pos||(src?"":p.pos);
+  return `<img src="${src||p.cover}" alt="" ${feat?'fetchpriority="low"':'loading="lazy"'} decoding="async"${fit?' class="fit"':""}${pos?` style="object-position:${pos}"`:""}>`;
 };
-const tile=(p,feat)=>{
-  const h=feat?"h3":"h4";
-  return `<a class="tile" href="#${p.id}" data-id="${p.id}" aria-labelledby="t-${p.id}" aria-describedby="s-${p.id}"><div class="ph">${cover(p,feat)}${p.badge?`<span class="badge">${esc(p.badge)}</span>`:""}</div><div class="meta" aria-hidden="true"><span>${esc(p.ctx||"")}</span><span>${esc(p.when||"")}</span></div><${h} id="t-${p.id}">${esc(p.name)}</${h}><p id="s-${p.id}">${esc(p.sum)}</p>${feat?`<span class="more" aria-hidden="true">Open case study →</span>`:""}</a>`;
+const counts=p=>{if(!p.media)return "";const v=p.media.filter(x=>x.v).length,i=p.media.length-v;
+  return `<span class="cnt-b" aria-hidden="true">${i} image${i>1?"s":""}${v?` · ${v} video${v>1?"s":""}`:""}</span>`;};
+const tile=(p,feat,big)=>{
+  const h=feat?"h3":"h4",bp=p.fit&&!(big&&p.bigc);
+  const meta=`<div class="meta" aria-hidden="true"><span>${esc(p.ctx||"")}</span><span>${esc(p.when||"")}</span></div>`;
+  const ttl=`<${h} id="t-${p.id}">${esc(p.name)}</${h}>`;
+  /* a featured photo carries its title on the picture */
+  const ovl=feat&&typeof p.cover==="string"&&!p.fit;
+  return `<a class="tile" href="#${p.id}" data-id="${p.id}"${p.pv?` data-pv="${p.pv}"`:""} aria-labelledby="t-${p.id}" aria-describedby="s-${p.id}"><div class="ph${bp?" bp":""}">${big&&p.bigc?cover(p,feat,p.bigc,p.bigpos):cover(p,feat)}${p.badge?`<span class="badge">${esc(p.badge)}</span>`:""}${counts(p)}${ovl?`<div class="ovl">${meta}${ttl}</div>`:""}</div>${ovl?"":meta+ttl}<p id="s-${p.id}">${esc(p.sum)}</p>${feat?`<span class="more" aria-hidden="true">Open case study →</span>`:""}</a>`;
 };
 const inGroup=g=>PROJS.filter(p=>p.grp===g.id&&!p.feat);
 $("jump").innerHTML=GROUPS.map(g=>`<a href="#g-${g.id}">${esc(g.title)}<span class="small">${PROJS.filter(p=>p.grp===g.id).length}</span></a>`).join("");
 $("feat").innerHTML=PROJS.filter(p=>p.feat).map(p=>tile(p,true)).join("");
-$("groups").innerHTML=GROUPS.map(g=>{const l=inGroup(g);const f=PROJS.filter(p=>p.grp===g.id&&p.feat);
-  return `<div class="group" id="g-${g.id}"><div class="ghead"><h3>${esc(g.title)}</h3><p>${esc(g.blurb)}${f.length?` Featured above: ${f.map(p=>`<a href="#${p.id}">${esc(p.name)}</a>`).join(", ")}.`:""}</p></div><div class="grid n${Math.min(l.length,3)}${l.length%2?" odd":""}">${l.map(p=>tile(p)).join("")}</div></div>`;}).join("");
+$("groups").innerHTML=GROUPS.map(g=>{const l=inGroup(g);const f=PROJS.filter(p=>p.grp===g.id&&p.feat);const big=l.length>1&&l[0].big;
+  return `<div class="group" id="g-${g.id}"><div class="ghead"><h3>${esc(g.title)}</h3><p>${esc(g.blurb)}${f.length?` Featured above: ${f.map(p=>`<a href="#${p.id}">${esc(p.name)}</a>`).join(", ")}.`:""}</p></div><div class="grid n${Math.min(l.length,3)}${l.length%2?" odd":""}${big?" big":""}">${l.map((p,i)=>tile(p,false,big&&i===0)).join("")}</div></div>`;}).join("");
+/* hover a tile to preview its video: mouse only, and never with reduced motion or data saver on */
+if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!RM&&!(navigator.connection&&navigator.connection.saveData))
+  document.querySelectorAll(".tile[data-pv]").forEach(t=>{let v;
+    t.addEventListener("mouseenter",()=>{if(!v){v=document.createElement("video");v.className="pv";v.muted=v.loop=v.playsInline=true;v.preload="auto";v.setAttribute("aria-hidden","true");v.src=t.dataset.pv;v.addEventListener("playing",()=>v.classList.add("on"));t.querySelector(".ph").append(v);}v.play().catch(()=>{});});
+    t.addEventListener("mouseleave",()=>{if(v){v.pause();v.classList.remove("on");}});});
 
 const ORDER=[...PROJS.filter(p=>p.feat),...GROUPS.flatMap(g=>inGroup(g))];
-const dlg=$("dlg");
-let curMedia=null,vio=null,gcN=0,pushed=false,curId=null,opener=null,openId=null;
-const galCols=()=>{const w=dlg.clientWidth||innerWidth;return w>=900?3:w>=561?2:1;};
-/* Gallery: fixed columns filled shortest-first, so items never jump between columns while photos load */
-function media(m){
-  const n=galCols(),cols=Array.from({length:n},()=>[]),h=new Array(n).fill(0);
-  m.forEach(x=>{const est=x.w?.75:1.25;const c=n===1?0:h.indexOf(Math.min(...h));h[c]+=est+.12;cols[c].push(x);});
-  const fig=x=>`<figure class="${x.f?"f":""}">${x.v
-    ?`<video data-src="${x.v}" poster="${x.p}" muted loop playsinline controls preload="none" aria-label="${esc(x.c)}"></video>`
-    :`<a href="${x.s}" target="_blank" rel="noopener" aria-label="Open full-size photo: ${esc(x.c)}"><img src="${x.s}" alt="" loading="lazy" decoding="async"></a>`}<figcaption>${esc(x.c)}</figcaption></figure>`;
-  return `<div class="gal" style="--gc:${n}">${cols.map(c=>`<div class="gcol">${c.map(fig).join("")}</div>`).join("")}</div>`;
+const dlg=$("dlg"),lb=$("lb");
+let pushed=false,curId=null,opener=null,openId=null,LB=[],lbi=0,lbFrom=null,escNow=false,jgW=0,jgItems=null;
+const ratio=x=>AR[(x.p||x.s).replace(/^media\/|\.jpg$/g,"")]||4/3;
+/* Photo mosaic: rows of photos at one height that fill the width exactly. A key shot gets a taller row. */
+function rows(items,W,G){
+  const Hn=Math.min(280,Math.max(170,W*.26)),Hk=Math.min(460,Math.max(240,W*.44));
+  const R=x=>Math.min(2.2,Math.max(.6,ratio(x))),hOf=r=>(W-G*(r.length-1))/r.reduce((a,b)=>a+b,0);
+  const out=[];let cur=[],key=false;
+  const push=()=>{if(cur.length)out.push({it:cur,key});cur=[];key=false;};
+  items.forEach(x=>{
+    if(cur.length){const T=key?Hk:Hn,now=hOf(cur.map(R));
+      if((x.k&&now<=T*1.3)||hOf([...cur,x].map(R))<T*.72)push();}
+    cur.push(x);if(x.k)key=true;
+    if(hOf(cur.map(R))<=(key?Hk:Hn))push();});
+  if(cur.length){const T=key?Hk:Hn;if(out.length&&hOf(cur.map(R))>T*1.45){const l=out[out.length-1];l.it.push(...cur);l.key=l.key||key;}else push();}
+  return out.map(({it,key})=>{const r=it.map(R),T=key?Hk:Hn,hn=hOf(r);let h=Math.min(hn,T*(key?1.1:1.25));
+    let f=(W-G*(r.length-1))/(h*r.reduce((a,b)=>a+b,0));if(f>1.5)f=1;
+    return it.map((x,j)=>[x,r[j]*h*f,h]);});
 }
-/* once a photo or poster loads, lock its box to the real proportions */
-const fixAR=el=>{const set=(w,h)=>{if(w&&h)el.style.setProperty("--ar",w+"/"+h);};
-  if(el.tagName==="IMG"){if(el.complete&&el.naturalWidth)set(el.naturalWidth,el.naturalHeight);else el.addEventListener("load",()=>set(el.naturalWidth,el.naturalHeight),{once:true});}
-  else{const im=new Image();im.onload=()=>{if(!el.videoWidth)set(im.naturalWidth,im.naturalHeight);};im.src=el.poster;el.addEventListener("loadedmetadata",()=>set(el.videoWidth,el.videoHeight),{once:true});}};
-function wireGal(){
-  const box=$("dbody");box.querySelectorAll(".gal img,.gal video").forEach(fixAR);
-  if(vio)vio.disconnect();
-  /* videos load only near the viewport and play only while on screen */
-  vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
-    if(e.isIntersecting){if(!v.src){v.src=v.dataset.src;v.preload="auto";}if(!RM&&!v.dataset.user)v.play().catch(()=>{});}
-    else if(!v.paused){v.auto=1;v.pause();}}),{root:dlg,threshold:.5});
-  /* a viewer who pauses a clip keeps it paused */
-  box.querySelectorAll("video").forEach(v=>{vio.observe(v);v.addEventListener("pause",()=>{if(v.auto)v.auto=0;else v.dataset.user=1;});v.addEventListener("play",()=>{delete v.dataset.user;});});
-  gcN=galCols();
-}
+function layJG(){const jg=$("jg");if(!jg)return;const W=jg.clientWidth-1;if(W===jgW)return;jgW=W;
+  jg.innerHTML=rows(jgItems,W,10).map(r=>`<div class="jr">${r.map(([x,w,h])=>{const i=LB.indexOf(x);
+    return `<figure class="gi" style="--w:${w.toFixed(1)}px;--h:${h.toFixed(1)}px"><button data-lb="${i}" aria-label="${x.v?"Play video":"View photo"}: ${esc(x.c)}"><img src="${x.p||x.s}" alt="" loading="lazy" decoding="async"${x.pos?` style="object-position:${x.pos}"`:""}>${x.v?`<span class="play"></span>`:""}</button><figcaption aria-hidden="true">${esc(x.c)}</figcaption></figure>`;}).join("")}</div>`).join("");
+  jg.querySelectorAll("img").forEach(im=>{if(im.complete)im.classList.add("ld");else im.addEventListener("load",()=>im.classList.add("ld"),{once:true});});}
 const body=pts=>{if(!pts)return "";let out="",open=false;
   pts.forEach(x=>{if(x.startsWith("## ")){if(open)out+="</ul>";out+=`<h3>${esc(x.slice(3))}</h3><ul>`;open=true;}else{if(!open){out+="<ul>";open=true;}out+=`<li>${esc(x)}</li>`;}});
   return `<div class="sec">${out}${open?"</ul>":""}</div>`;};
 /* push = opened by a click on this page: the first open adds one history entry; paging inside the dialog replaces it */
 function open(id,push){
   const i=ORDER.findIndex(p=>p.id===id); if(i<0)return;
+  if(!lb.hidden)lbClose(true);
   const p=ORDER[i], prev=ORDER[(i-1+ORDER.length)%ORDER.length], next=ORDER[(i+1)%ORDER.length];
   const was=dlg.open;curId=id;if(!was){opener=document.activeElement;openId=id;}
   $("dcat").textContent=`${GT[p.grp]}${p.ctx?" · "+p.ctx:""}`;
   $("dcnt").textContent=`${i+1} / ${ORDER.length}`;
   const pb=$("dprev"),nb=$("dnext");pb.dataset.go=prev.id;nb.dataset.go=next.id;
   pb.setAttribute("aria-label","Previous project: "+prev.name);nb.setAttribute("aria-label","Next project: "+next.name);
+  /* cover: the Tesla stat card, a CAD model on the blueprint panel, or a photo (portrait beside the title, landscape as a banner) */
+  const card=typeof p.cover==="object";
+  const dc=p.dc||(card?null:{s:p.cover,pos:p.pos,cad:p.fit});
+  const mode=card||dc.cad||ratio(dc)<1.3?"split":"wide";
+  const all=p.media||[];
+  const capOf=s=>(all.find(x=>x.s===s)||{}).c;
+  const cv=dc?{s:dc.s,c:capOf(dc.s)||p.name,f:dc.cad}:null;
+  const rest=all.filter(x=>!cv||x.s!==cv.s);
+  const photos=rest.filter(x=>!x.f),cads=rest.filter(x=>x.f);
+  LB=[...(cv?[cv]:[]),...photos,...cads];jgItems=photos;jgW=0;
+  const dimg=card?`<div class="dimg card">${cover(p)}</div>`
+    :`<button class="dimg${dc.cad?" bp":""}" data-lb="0" aria-label="View full size: ${esc(cv.c)}"><img src="${dc.s}" alt="" fetchpriority="high" decoding="async"${dc.pos?` style="object-position:${dc.pos}"`:""}></button>`;
+  const meta=esc([p.ctx,p.when].filter(Boolean).join(" · "));
+  const ttl=`<p class="kick">${esc(p.badge||GT[p.grp])}</p><h2 id="dtitle" tabindex="-1">${esc(p.name)}</h2><p class="dmeta">${meta}</p>`;
+  const ks=p.ks?`<ul class="ks">${p.ks.map(([n,l])=>`<li><b>${esc(n)}</b>${esc(l)}</li>`).join("")}</ul>`:"";
+  const lede=`<p class="lead">${esc(p.text||p.sum)}</p>`;
   const spec=p.spec?`<dl>${p.spec.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`:"";
   const lead=p.lead?`<figure class="lfig${p.lead.ph?" ph":""}"><img src="${p.lead.s}" alt="${esc(p.lead.c)}"><figcaption>${esc(p.lead.c)}</figcaption></figure>`:"";
+  const vids=photos.filter(x=>x.v).length,ph=photos.length-vids;
   if(!was){dlg.showModal();document.documentElement.style.overflow="hidden";}
-  curMedia=p.media||null;
-  $("dbody").innerHTML=`<h2 id="dtitle" tabindex="-1">${esc(p.name)}</h2><p class="dmeta">${esc([p.ctx,p.when].filter(Boolean).join(" · "))}${p.badge?` · <b>${esc(p.badge)}</b>`:""}</p>
-    <div class="dtop${spec?"":" solo"}"><div><p class="lead">${esc(p.text||p.sum)}</p>${p.fix?`<p class="fix"><b>What broke and how I fixed it</b>${esc(p.fix)}</p>`:""}${lead}${body(p.pts)}</div>${spec?`<div class="dspec">${spec}</div>`:""}</div>
-    ${p.media?`<h3 class="galh">Photos, CAD and video</h3><div id="dgal">${media(p.media)}</div>`:""}
+  $("dbody").innerHTML=`<div class="dcover ${mode}">${dimg}<div class="dtxt">${ttl}${mode==="split"?lede+ks:""}</div></div>
+    <div class="dtop${spec?"":" solo"}"><div>${mode==="wide"?lede+ks:""}${p.fix?`<p class="fix"><b>What broke and how I fixed it</b>${esc(p.fix)}</p>`:""}${lead}${body(p.pts)}</div>${spec?`<div class="dspec">${spec}</div>`:""}</div>
+    ${photos.length?`<div class="chap"><h3 class="galh">Photos${vids?" &amp; video":""}</h3><button class="va" data-lb="${LB.indexOf(photos[0])}">View all ${photos.length}</button></div><div class="jg" id="jg"></div><p class="fsc" id="fsc" aria-hidden="true">1 / ${photos.length} · swipe for more</p>`:""}
+    ${cads.length?`<div class="chap"><h3 class="galh">CAD, drawings &amp; data</h3></div><div class="cg">${cads.map(x=>`<figure class="cgi${x.w?" w":""}"><button data-lb="${LB.indexOf(x)}" aria-label="View full size: ${esc(x.c)}"><img src="${x.s}" alt="" loading="lazy" decoding="async"></button><figcaption>${esc(x.c)}</figcaption></figure>`).join("")}</div>`:""}
     <div class="pager"><button data-go="${prev.id}">← ${esc(prev.name)}</button><button data-go="${next.id}">${esc(next.name)} →</button></div>`;
-  wireGal();
+  layJG();
+  const jg=$("jg");if(jg)jg.addEventListener("scroll",()=>{const f=jg.querySelector(".gi");if(!f)return;const n=Math.round(jg.scrollLeft/(f.offsetWidth+10));$("fsc").textContent=`${Math.min(n+1,photos.length)} / ${photos.length}`;},{passive:true});
   dlg.scrollTop=0;$("dtitle").focus({preventScroll:true});
   if(location.hash!=="#"+id){
     if(!was&&push){history.pushState(null,"","#"+id);pushed=true;}
@@ -564,13 +688,37 @@ function open(id,push){
   }else if(!was)pushed=false;
 }
 function shut(){if(dlg.open)dlg.close();}
-addEventListener("resize",()=>{if(dlg.open&&curMedia&&galCols()!==gcN){$("dgal").innerHTML=media(curMedia);wireGal();}gcN=galCols();});
-dlg.addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey||/VIDEO|INPUT|TEXTAREA/.test(e.target.tagName))return;const k={ArrowLeft:"dprev",ArrowRight:"dnext"}[e.key];if(!k)return;e.preventDefault();open($(k).dataset.go);});
+/* lightbox: one photo or video at a time, inside the project dialog */
+function lbShow(i){lbi=(i+LB.length)%LB.length;const x=LB[lbi],st=$("lbstage");
+  st.querySelectorAll("video").forEach(v=>v.pause());
+  st.innerHTML=x.v?`<video src="${x.v}" poster="${x.p}" controls playsinline autoplay aria-label="${esc(x.c)}"></video>`:`<img src="${x.s}" alt="${esc(x.c)}">`;
+  $("lbcap").textContent=x.c;$("lbcnt").textContent=`${lbi+1} / ${LB.length}`;
+  const one=LB.length<2;$("lbprev").hidden=$("lbnext").hidden=one;
+  [lbi-1,lbi+1].forEach(j=>{const y=LB[(j+LB.length)%LB.length];if(y&&!y.v)new Image().src=y.s;});}
+function lbOpen(i,from){lbFrom=from;lb.hidden=false;$("dbody").inert=true;dlg.querySelector(".dh").inert=true;lbShow(i);
+  requestAnimationFrame(()=>lb.classList.add("on"));$("lbclose").focus();}
+function lbClose(quiet){if(lb.hidden)return;$("lbstage").innerHTML="";lb.classList.remove("on");lb.hidden=true;$("dbody").inert=false;dlg.querySelector(".dh").inert=false;
+  if(!quiet&&lbFrom&&lbFrom.isConnected)lbFrom.focus({preventScroll:true});}
+$("lbprev").addEventListener("click",()=>lbShow(lbi-1));$("lbnext").addEventListener("click",()=>lbShow(lbi+1));$("lbclose").addEventListener("click",()=>lbClose());
+$("lbstage").addEventListener("click",e=>{if(e.target===e.currentTarget)lbClose();});
+let tx=0,ty=0;lb.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+lb.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))lbShow(lbi+(dx<0?1:-1));});
+let rT;addEventListener("resize",()=>{cancelAnimationFrame(rT);rT=requestAnimationFrame(()=>{if(dlg.open)layJG();});});
+dlg.addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(!lb.hidden){
+    if(e.key==="Escape"){e.preventDefault();e.stopPropagation();escNow=true;setTimeout(()=>{escNow=false;});lbClose();return;}
+    if(e.target.tagName==="VIDEO")return;
+    const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();lbShow(lbi+d);return;}
+    if(e.key==="Home"||e.key==="End"){e.preventDefault();lbShow(e.key==="Home"?0:LB.length-1);}return;}
+  if(/VIDEO|INPUT|TEXTAREA/.test(e.target.tagName))return;
+  const k={ArrowLeft:"dprev",ArrowRight:"dnext"}[e.key];if(!k)return;e.preventDefault();open($(k).dataset.go);});
+/* Esc in the lightbox closes only the lightbox */
+dlg.addEventListener("cancel",e=>{if(!lb.hidden||escNow){e.preventDefault();lbClose();}});
 dlg.addEventListener("close",()=>{/* focus goes back to whatever opened the dialog, or to the tile of the project last viewed if the reader paged on; never scroll the page */
-  const t=curId!==openId&&document.querySelector(`.tile[data-id="${curId}"]`)||opener;if(t&&t.focus)setTimeout(()=>t.focus({preventScroll:true}),0);if(vio)vio.disconnect();curMedia=null;document.documentElement.style.overflow="";$("dbody").querySelectorAll("video").forEach(v=>{v.pause();v.removeAttribute("src");v.load();});
+  lbClose(true);const t=curId!==openId&&document.querySelector(`.tile[data-id="${curId}"]`)||opener;if(t&&t.focus)setTimeout(()=>t.focus({preventScroll:true}),0);document.documentElement.style.overflow="";$("dbody").innerHTML="";
   if(isProj(location.hash)){if(pushed){pushed=false;history.back();}else history.replaceState(null,"",location.pathname+location.search);}});
 $("dclose").addEventListener("click",shut);
-dlg.addEventListener("click",e=>{if(e.target===dlg){shut();return;}const g=e.target.closest("[data-go]");if(g){open(g.dataset.go);return;}const a=e.target.closest('a[href^="#"]');if(a&&isProj(a.getAttribute("href"))){e.preventDefault();open(a.getAttribute("href").slice(1));}});
+dlg.addEventListener("click",e=>{if(e.target===dlg){shut();return;}const l=e.target.closest("[data-lb]");if(l&&!lb.contains(l)){lbOpen(+l.dataset.lb,l);return;}const g=e.target.closest("[data-go]");if(g){open(g.dataset.go);return;}const a=e.target.closest('a[href^="#"]');if(a&&isProj(a.getAttribute("href"))){e.preventDefault();open(a.getAttribute("href").slice(1));}});
 /* any in-page link to a project opens the dialog */
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||dlg.contains(a)||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;const h=a.getAttribute("href");if(!isProj(h))return;e.preventDefault();open(h.slice(1),true);});
 const route=()=>{const id=location.hash.slice(1);if(byId[id])open(id,false);else if(dlg.open){pushed=false;shut();}};
