@@ -19,7 +19,7 @@
 @page{size:Letter;margin:.42in .5in}
 *{box-sizing:border-box}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{margin:0;font:9.3pt/1.24 "Plex",Arial,sans-serif;color:#111;font-variant-ligatures:none;font-kerning:normal}
+body{margin:0;font:9.4pt/1.25 "Plex",Arial,sans-serif;color:#111;font-variant-ligatures:none;font-kerning:normal}
 a{color:inherit;text-decoration:none}
 .page{width:7.5in}
 header{text-align:center;padding-bottom:5pt;border-bottom:1.4pt solid #003262}
@@ -33,7 +33,7 @@ h2+.item{margin-top:0}
 .line{display:flex;justify-content:space-between;gap:12pt}
 .line b{font-weight:700}
 .line .r{white-space:nowrap;text-align:right;flex:none}
-.sub{font-style:italic}
+.sub{font-weight:600;color:#333}
 .ctx{color:#444}
 ul{margin:1pt 0 0;padding-left:10pt;list-style:none}
 li{margin:.6pt 0;position:relative}
@@ -59,9 +59,9 @@ li::before{content:"•";position:absolute;left:-8.5pt;color:#003262}
 <div class="item"><div class="line"><b>Tesla</b><span class="r">Austin, TX</span></div>
 <div class="line"><span class="sub">Manufacturing Process Engineering Intern – Cybercab Vehicle Assembly</span><span class="r">May 2026 – Dec 2026</span></div>
 <ul>
-<li>Raised first-pass yield 18% on a 120-station rear module line by leading on-site root cause analysis and corrective action with the ultrasonic welding supplier; cleared a 1.25-hr stoppage and salvaged 2 scrapped units</li>
+<li>Owned process engineering for a 120-station rear module line; led on-site root cause analysis and corrective action with the ultrasonic welding supplier, raising first-pass yield 18%, clearing a 1.25-hr stoppage and salvaging 2 scrapped units</li>
 <li>Owned 49 in-line deep-learning vision inspections ($356K est. ramp savings); trained 4+ engineers to deploy them</li>
-<li>Eliminated door-latch damage, a crash-safety risk, by reworking Keyence inline measurement datums with CNC-machined, heat-treated A2 tool-steel locators (ISO F7; CAD to shop in 3 days)</li>
+<li>Eliminated door-latch damage, a crash-safety risk, by reworking Keyence inline measurement datums with CNC-machined, heat-treated A2 tool-steel locators, CAD to shop in 3 days</li>
 <li>Cut panel trim deviation from 10 mm to 0.5 mm off nominal across 120+ panels with a waterjet trim fixture built in 48 hrs; designed laser-aligned decal fixtures used on 100% of vehicles and a Starlink bracket jig (31 builds)</li>
 <li>Co-built a live yield dashboard in 2 months across ~1,200 stations (80+ lines): matched official yield within 1 pt at 97.6% of stations, surfaced ~7,700 hidden checks/day and cut trend queries 100× (33 s to 0.3 s)</li>
 <li>Built CyberCAD in 3 weeks: web 3D viewer of 62 Cybercab assemblies linked to BOM and install stations</li>
@@ -80,14 +80,14 @@ li::before{content:"•";position:absolute;left:-8.5pt;color:#003262}
 <div class="item"><div class="line"><b>Combat Robotics at Berkeley</b><span class="r">Berkeley, CA</span></div>
 <div class="line"><span class="sub">Robot Engineer</span><span class="r">Sep 2025 – Present</span></div>
 <ul>
-<li>Designed High Roller, a 1-lb 3D-printed horizontal spinner: undefeated, 1st of 20; weapon modeled at 66 J and 69.6 m/s tip speed with Onshape chassis FEA; 38% more kinetic energy than competitor designs</li>
+<li>Designed High Roller, a 1-lb 3D-printed spinner: undefeated, 1st of 20; weapon modeled at 66 J and 69.6 m/s tip speed</li>
 <li>Designed M.O., a 3-lb belt-driven hammer saw robot: 2.467 lb at weigh-in, PA-CF gearbox, SR500 weapon, Tegris plates</li>
 </ul></div>
 
 <div class="item"><div class="line"><b>Bambeck Systems Inc.</b><span class="r">Santa Ana, CA</span></div>
 <div class="line"><span class="sub">Mechanical Engineering Intern</span><span class="r">May 2024 – Aug 2025</span></div>
 <ul>
-<li>Engineered a silica-desiccant purge-air dryer for a paper mill boiler's CO analyzer, eliminating CaF2 window fouling so the CO reading used for combustion control stayed reliable; flue-gas opacity fell 35% and boiler fuel efficiency rose 13%</li>
+<li>Engineered a silica-desiccant purge-air dryer for a paper mill boiler's CO analyzer, stopping CaF2 window fouling so the CO reading used for combustion control stayed reliable; after install, flue-gas opacity fell 35% and boiler fuel efficiency rose 13%</li>
 <li>Designed an XLPE thermal insulator that improved analyzer TEC cooling stability 20%; redesigned the main PCB in Altium</li>
 <li>Installed, calibrated and troubleshot analyzers on site at refineries and a blast furnace</li>
 </ul></div>
@@ -101,18 +101,18 @@ li::before{content:"•";position:absolute;left:-8.5pt;color:#003262}
 <h2>Projects</h2>
 <div class="item"><div class="line"><b>Scratch-Built FDM 3D Printer</b><span class="r">Jul 2024 – Aug 2025</span></div>
 <ul>
-<li>Designed the toolhead for center of mass and stiffness under jerk loads: 32% lower Klippain vibration power density than stock</li>
+<li>Designed the toolhead for center of mass and stiffness under jerk loads: 32% lower vibration power density than stock</li>
 <li>Klipper input shaper rates its max acceleration 140% above a $1,300-class commercial printer; 6061 aluminum 2020 frame</li>
 </ul></div>
 <div class="item"><div class="line"><span><b>Wall-Climbing Robot</b> <span class="ctx">· ENGR 7, Irvine Valley College</span></span><span class="r">Jan 2023 – May 2023</span></div>
 <ul>
-<li>Met a 1,250 g / $150 spec at 670 g and $133.90 with an X-drive omni-wheel chassis held to the wall by open-propeller suction</li>
+<li>Met a 1,250 g / $150 spec at 670 g and $133.90: X-drive omni-wheel chassis held to the wall by open-prop suction</li>
 <li>Measured static friction by tilt test (μs ≈ 0.67) and halved the wall-to-inlet gap (15 to 7.5 mm) to raise suction</li>
 </ul></div>
 
 <h2>Skills</h2>
 <div class="kv"><b>CAD/CAE:</b> SolidWorks, Onshape, Inventor, AutoCAD, CATIA/3DEXPERIENCE, Fusion 360, Ansys Mechanical (FEA), KiCad, Altium</div>
-<div class="kv"><b>Manufacturing:</b> Fixture design, GD&amp;T, DFM, root cause analysis, FDM, SLA, CNC mill/lathe, waterjet, TIG/MIG welding, ultrasonic welding</div>
+<div class="kv"><b>Manufacturing:</b> Fixture design, GD&amp;T, DFM, root cause analysis, FDM, SLA, CNC mill/lathe, waterjet, TIG/MIG/ultrasonic welding</div>
 <div class="kv"><b>Quality &amp; programming:</b> Python, MATLAB, SQL, JavaScript, Git, deep-learning vision inspection, Keyence inline measurement</div>
 </div>
 </body>

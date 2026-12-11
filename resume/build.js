@@ -15,7 +15,7 @@ const { chromium } = require('playwright');
     return h / (11 * 96 - 2 * 0.42 * 96);
   });
   if (pages > 1) console.warn(`WARNING: content is ${(pages * 100).toFixed(0)}% of one page; it will spill to a second page.`);
-  await p.pdf({ path: out, format: 'Letter', printBackground: true, preferCSSPageSize: true });
+  await p.pdf({ path: out, format: 'Letter', printBackground: true, preferCSSPageSize: true, tagged: true, outline: false });
   await b.close();
   console.log('wrote', out);
 })();
