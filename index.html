@@ -193,6 +193,10 @@ dt{color:var(--muted);padding-right:18px}
 .gi img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease,opacity .4s ease}
 .gi img:not(.ld){opacity:0}
 .gi:hover img{transform:scale(1.025)}
+.gi video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s;pointer-events:none}
+.gi.on video{opacity:1}
+.play{transition:transform .25s ease}
+.gi.on .play{left:auto;top:8px;right:8px;margin:0;transform:scale(.6);transform-origin:top right}
 .gi button:focus-visible{outline-offset:-3px}
 .gi figcaption{position:absolute;left:0;right:0;bottom:0;padding:36px 12px 10px;font-size:13px;line-height:1.35;color:#fff;background:linear-gradient(transparent,rgba(5,8,14,.85));opacity:0;transition:opacity .2s;pointer-events:none}
 @media(hover:hover) and (pointer:fine){.gi:hover figcaption,.gi:focus-within figcaption{opacity:1}}
@@ -639,8 +643,16 @@ function rows(items,W,G){
 }
 function layJG(){const jg=$("jg");if(!jg)return;const W=jg.clientWidth-1;if(W===jgW)return;jgW=W;
   jg.innerHTML=rows(jgItems,W,10).map(r=>`<div class="jr">${r.map(([x,w,h])=>{const i=GAL.indexOf(x);
-    return `<figure class="gi" style="--w:${w.toFixed(1)}px;--h:${h.toFixed(1)}px"><button data-lb="${i}" aria-label="${x.v?"Play video":"View photo"}: ${esc(x.c)}"><img src="${x.p||x.s}" alt="" loading="lazy" decoding="async"${x.pos?` style="object-position:${x.pos}"`:""}>${x.v?`<span class="play"></span>`:""}</button><figcaption aria-hidden="true">${esc(x.c)}</figcaption></figure>`;}).join("")}</div>`).join("");
-  jg.querySelectorAll("img").forEach(im=>{if(im.complete)im.classList.add("ld");else im.addEventListener("load",()=>im.classList.add("ld"),{once:true});});}
+    return `<figure class="gi" style="--w:${w.toFixed(1)}px;--h:${h.toFixed(1)}px"><button data-lb="${i}" aria-label="${x.v?"Play video":"View photo"}: ${esc(x.c)}"><img src="${x.p||x.s}" alt="" loading="lazy" decoding="async"${x.pos?` style="object-position:${x.pos}"`:""}>${x.v?`<video data-src="${x.v}" muted loop playsinline preload="none" aria-hidden="true"></video><span class="play"></span>`:""}</button><figcaption aria-hidden="true">${esc(x.c)}</figcaption></figure>`;}).join("")}</div>`).join("");
+  jg.querySelectorAll("img").forEach(im=>{if(im.complete)im.classList.add("ld");else im.addEventListener("load",()=>im.classList.add("ld"),{once:true});});
+  wireVids();}
+/* gallery clips play muted on a loop while on screen; they load only when first scrolled into view */
+const AUTO=!RM&&!(navigator.connection&&navigator.connection.saveData);let gio=null;
+function wireVids(){if(gio)gio.disconnect();const jg=$("jg");if(!AUTO||!jg)return;
+  gio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
+    if(e.isIntersecting){if(!v.src){v.muted=true;v.addEventListener("playing",()=>v.closest(".gi").classList.add("on"),{once:true});v.src=v.dataset.src;}v.play().catch(()=>{});}
+    else v.pause();}),{root:dlg,threshold:.5});
+  jg.querySelectorAll("video").forEach(v=>gio.observe(v));}
 const body=pts=>{if(!pts)return "";let out="",open=false;
   pts.forEach(x=>{if(x.startsWith("## ")){if(open)out+="</ul>";out+=`<h3>${esc(x.slice(3))}</h3><ul>`;open=true;}else{if(!open){out+="<ul>";open=true;}out+=`<li>${esc(x)}</li>`;}});
   return `<div class="sec">${out}${open?"</ul>":""}</div>`;};
@@ -695,10 +707,10 @@ function lbShow(i){lbi=(i+LB.length)%LB.length;const x=LB[lbi],st=$("lbstage");
   $("lbcap").textContent=x.c;$("lbcnt").textContent=`${lbi+1} / ${LB.length}`;
   const one=LB.length<2;$("lbprev").hidden=$("lbnext").hidden=one;
   [lbi-1,lbi+1].forEach(j=>{const y=LB[(j+LB.length)%LB.length];if(y&&!y.v)new Image().src=y.s;});}
-function lbOpen(i,from){lbFrom=from;lb.hidden=false;$("dbody").inert=true;dlg.querySelector(".dh").inert=true;lbShow(i);
+function lbOpen(i,from){lbFrom=from;if(gio)gio.disconnect();dlg.querySelectorAll(".gi video").forEach(v=>v.pause());lb.hidden=false;$("dbody").inert=true;dlg.querySelector(".dh").inert=true;lbShow(i);
   requestAnimationFrame(()=>lb.classList.add("on"));$("lbclose").focus();}
 function lbClose(quiet){if(lb.hidden)return;$("lbstage").innerHTML="";lb.classList.remove("on");lb.hidden=true;$("dbody").inert=false;dlg.querySelector(".dh").inert=false;
-  if(!quiet&&lbFrom&&lbFrom.isConnected)lbFrom.focus({preventScroll:true});}
+  if(!quiet&&lbFrom&&lbFrom.isConnected)lbFrom.focus({preventScroll:true});if(!quiet)wireVids();}
 $("lbprev").addEventListener("click",()=>lbShow(lbi-1));$("lbnext").addEventListener("click",()=>lbShow(lbi+1));$("lbclose").addEventListener("click",()=>lbClose());
 $("lbstage").addEventListener("click",e=>{if(e.target===e.currentTarget)lbClose();});
 let tx=0,ty=0;lb.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
@@ -715,7 +727,7 @@ dlg.addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;
 /* Esc in the lightbox closes only the lightbox */
 dlg.addEventListener("cancel",e=>{if(!lb.hidden||escNow){e.preventDefault();lbClose();}});
 dlg.addEventListener("close",()=>{/* focus goes back to whatever opened the dialog, or to the tile of the project last viewed if the reader paged on; never scroll the page */
-  lbClose(true);const t=curId!==openId&&document.querySelector(`.tile[data-id="${curId}"]`)||opener;if(t&&t.focus)setTimeout(()=>t.focus({preventScroll:true}),0);document.documentElement.style.overflow="";$("dbody").innerHTML="";
+  lbClose(true);if(gio)gio.disconnect();const t=curId!==openId&&document.querySelector(`.tile[data-id="${curId}"]`)||opener;if(t&&t.focus)setTimeout(()=>t.focus({preventScroll:true}),0);document.documentElement.style.overflow="";$("dbody").innerHTML="";
   if(isProj(location.hash)){if(pushed){pushed=false;history.back();}else history.replaceState(null,"",location.pathname+location.search);}});
 $("dclose").addEventListener("click",shut);
 dlg.addEventListener("click",e=>{if(e.target===dlg){shut();return;}const l=e.target.closest("[data-lb]");if(l&&!lb.contains(l)){const c=l.dataset.lb==="c";LB=c?[CV,...GAL]:GAL;lbOpen(c?0:+l.dataset.lb,l);return;}const g=e.target.closest("[data-go]");if(g){open(g.dataset.go);return;}const a=e.target.closest('a[href^="#"]');if(a&&isProj(a.getAttribute("href"))){e.preventDefault();open(a.getAttribute("href").slice(1));}});
