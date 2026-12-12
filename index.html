@@ -53,7 +53,7 @@ nav.top span a.cv{color:var(--gold);font-weight:600}
 .btn:hover{filter:brightness(1.1);border-color:#fff}
 .shot{position:relative;margin:0 calc(-1*(max(5vw,16px) + max(0px,(100vw - 1200px)/2))) 0 0;overflow:hidden;height:clamp(360px,calc(100svh - 340px),600px);-webkit-mask-image:linear-gradient(to right,transparent 0,#000 18%);mask-image:linear-gradient(to right,transparent 0,#000 18%)}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
-.shot figcaption{position:absolute;right:max(14px,env(safe-area-inset-right,0px));bottom:12px;font-size:13px;line-height:1.35;background:rgba(0,0,0,.62);padding:5px 9px;border-radius:3px;width:fit-content}
+.shot figcaption{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:12px;font-size:13px;line-height:1.35;background:rgba(0,0,0,.62);padding:5px 9px;border-radius:3px;width:fit-content}
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(24px,3vw,40px)}
 .fig{display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.14);border-top:2px solid var(--gold);border-radius:8px;padding:14px 16px;background:rgba(255,255,255,.03);color:#fff;text-decoration:none;transition:background .2s}
 .fig:hover{background:rgba(255,255,255,.08)}
@@ -83,7 +83,7 @@ h2{font-size:clamp(36px,4.6vw,52px);font-weight:800}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 22px}
 .grid.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tile{all:unset;cursor:pointer;display:block;align-self:start;color:var(--ink);border-radius:8px}
-.tile .ph{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--panel)}
+.tile .ph{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background-color:var(--panel)}
 .tile .ph img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
 .tile .ph img.fit{object-fit:contain;background:transparent;mix-blend-mode:multiply;padding:14px}
 .tile:hover .ph img,.tile:focus-visible .ph img{transform:scale(1.03)}
@@ -107,8 +107,7 @@ h2{font-size:clamp(36px,4.6vw,52px);font-weight:800}
 .grid.big.n3>.tile:first-child{grid-row:span 2}
 .grid.big>.tile:first-child h4{font-size:clamp(28px,2.8vw,34px)}
 .grid.big.n3>.tile:first-child .ph{flex:1;aspect-ratio:auto;min-height:340px}
-.grid.big.n2>.tile:first-child .ph{aspect-ratio:5/4}
-.grid.big.n2>.tile:last-child .ph{flex:1;aspect-ratio:auto}
+.grid.big.n2>.tile .ph{flex:none;aspect-ratio:auto;height:clamp(360px,34vw,500px)}
 .tile .meta{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:13px;color:var(--muted);letter-spacing:.01em}
 .tile .meta span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 .tile h4{font-family:Archivo,sans-serif;font-stretch:80%;letter-spacing:-.01em;font-size:24px;line-height:1.1;font-weight:700;margin:4px 0 0}
@@ -205,7 +204,7 @@ dt{color:var(--muted);padding-right:18px}
 .play::after{content:"";position:absolute;left:21px;top:16px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #fff}
 .fsc{display:none}
 /* CAD, drawings and data: white cards, captions always shown */
-.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px 16px}
+.cg{display:grid;grid-auto-flow:row dense;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px 16px}
 .cgi{margin:0}
 .cgi button{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:8px}
 .cgi button:hover{border-color:var(--blue)}
@@ -247,17 +246,16 @@ dt{color:var(--muted);padding-right:18px}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
 .pager button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pager button:hover{border-color:var(--blue);color:var(--blue)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bp{background-color:#d9dfe8;background-image:radial-gradient(circle,#7d8aa0 1.2px,transparent 1.6px)}:root:not([data-theme=light]) .hero{border-bottom:1px solid rgba(253,181,21,.28)}:root:not([data-theme=light]) .cgi button,:root:not([data-theme=light]) .lfig:not(.ph) img{filter:brightness(.88)}}
-:root[data-theme=dark] .bp{background-color:#d9dfe8;background-image:radial-gradient(circle,#7d8aa0 1.2px,transparent 1.6px)}:root[data-theme=dark] .hero{border-bottom:1px solid rgba(253,181,21,.28)}:root[data-theme=dark] .cgi button,:root[data-theme=dark] .lfig:not(.ph) img{filter:brightness(.88)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bp{background-color:#d9dfe8;background-image:radial-gradient(circle,#7d8aa0 1.2px,transparent 1.6px);background-size:18px 18px}:root:not([data-theme=light]) .hero{border-bottom:1px solid rgba(253,181,21,.28)}:root:not([data-theme=light]) .cgi button,:root:not([data-theme=light]) .lfig:not(.ph) img{filter:brightness(.88)}}
+:root[data-theme=dark] .bp{background-color:#d9dfe8;background-image:radial-gradient(circle,#7d8aa0 1.2px,transparent 1.6px);background-size:18px 18px}:root[data-theme=dark] .hero{border-bottom:1px solid rgba(253,181,21,.28)}:root[data-theme=dark] .cgi button,:root[data-theme=dark] .lfig:not(.ph) img{filter:brightness(.88)}
 @media(min-width:761px){.hero h1{white-space:nowrap}}
 @media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.odd>.tile:first-child{grid-column:1/-1}.grid.odd>.tile:first-child .ph{aspect-ratio:16/9}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.dtop{grid-template-columns:minmax(0,1fr)}
- .grid.big,.grid.big.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.big.n3>.tile:first-child{grid-row:auto}.grid.big.n3>.tile:first-child .ph{flex:none;min-height:0;aspect-ratio:16/9}.grid.big.n2>.tile:first-child .ph,.grid.big.n2>.tile:last-child .ph{flex:none;aspect-ratio:4/3}
+ .grid.big,.grid.big.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.big.n3>.tile:first-child{grid-row:auto}.grid.big.n3>.tile:first-child .ph{flex:none;min-height:0;aspect-ratio:16/9}.grid.big.n2>.tile .ph{height:auto;aspect-ratio:4/3}
  .dcover.split{grid-template-columns:minmax(0,1fr);min-height:0}.dcover.split .dimg{aspect-ratio:4/3;max-height:62svh}.dcover.split .dimg.card{aspect-ratio:auto;max-height:none}.dcover .dimg.bp{aspect-ratio:16/10}.dcover.wide .dimg{aspect-ratio:16/9}
 }
 @media(max-width:760px){
  .hgrid,.job,.two,.ghead{grid-template-columns:minmax(0,1fr)}
  .shot{order:-1;height:auto;aspect-ratio:5/4;max-height:62svh;margin:calc(-1*clamp(28px,3.4vw,52px)) calc(-1*max(5vw,16px)) 0;-webkit-mask-image:none;mask-image:none}
- .shot figcaption{right:auto;left:12px}
  .feat{grid-template-columns:minmax(0,1fr);gap:36px}.feat .tile:first-child{grid-row:auto}.feat .tile:first-child .ph{flex:none;min-height:0;aspect-ratio:4/3}.feat .tile .ph{aspect-ratio:4/3}
  nav.top span{gap:2px;font-size:14px}nav.top span a{padding:0 7px}
  .ghead{gap:6px}
@@ -277,7 +275,7 @@ dt{color:var(--muted);padding-right:18px}
  nav.top span a.hide{display:none}
  .fig{padding:12px 14px}.fig p{font-size:14px}
  .spec ul{grid-template-columns:repeat(2,minmax(0,1fr))}.spec ul li:nth-child(n+5){display:none}
- .grid.big>.tile:first-child .ph,.grid.big.n2>.tile:first-child .ph,.grid.big.n2>.tile:last-child .ph,.grid.big.n3>.tile:first-child .ph{aspect-ratio:4/3}
+ .grid.big>.tile:first-child .ph,.grid.big.n2>.tile .ph,.grid.big.n3>.tile:first-child .ph{height:auto;aspect-ratio:4/3}
  .dcover{margin:-24px -16px 20px}.dtxt{padding:22px 16px 26px}.dcover .lead{font-size:16px}
  .ks{gap:10px}.ks b{font-size:26px}
  /* phones: photos become a swipeable strip */
@@ -289,6 +287,7 @@ dt{color:var(--muted);padding-right:18px}
  .cg{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}.cgi.w{grid-column:1/-1}.cgi button{padding:4px}
  .lbstage{padding:0}
 }
+@media(orientation:landscape) and (max-height:500px){.lb{grid-template-rows:minmax(0,1fr)}.lbbar{position:absolute;inset:0 0 auto;z-index:1;background:linear-gradient(rgba(5,8,14,.7),transparent)}.lbcap{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,rgba(5,8,14,.75));padding-top:24px}.lbstage{padding:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile .ph,.tile .ph img,.gi img,.gi figcaption,.lb{transition:none}.tile:hover .ph img,.tile:focus-visible .ph img,.tile:hover .ph,.tile:focus-visible .ph,.gi:hover img{transform:none}}
 </style>
 
@@ -430,7 +429,7 @@ const PROJS=[
     "## Next",
     "Designing a variable-length intake for B27"],
    spec:[["B26 result","10th overall, FSAE Michigan 2026"],["Shift baseline (B26)","40 ms target, 355 endurance shifts"],["Worst measured shift","6.65 ft-lb mean, 4–5 downshift"],["Air supply","68 ci / 4500 psi HPA tank, Ninja LPR"],["Valve","MAC 5/3, two 12 V coils"],["Actuator","1.5\" bore × 1.5\" stroke cylinder"],["Sensing","0–200 psi transducer; position and load cell planned"],["Controls","ESP32, MIC4427 + IRLZ44N coil drivers"]],
-   media:[{s:"media/shifter-system.jpg",c:"Power and system diagram: the stop switch cuts coil power in hardware, separate from the ESP32",f:1,w:1},{s:"media/shifter-pulse-test.jpg",c:"Dec 6, 2026 bench test: both coil outputs hold the 40 ms command within 0.2 ms. Command signal only, no valve connected",f:1,w:1},{s:"media/shifter-schematic.jpg",c:"Dec 2026: control board schematic in KiCad, Rev G draft",f:1,w:1},{s:"media/shifter-pcb.jpg",c:"Dec 2026: driver board render, not built yet",f:1},{s:"media/shifter-pcb-esp32.jpg",c:"Same board with the ESP32 in place",f:1},{s:"media/shifter-cad-concept.jpg",c:"Shifter stand CAD: air tank and regulator, MAC valve, cylinder and shift linkage",f:1},{s:"media/shifter-cad-linkage.jpg",c:"Shifter stand CAD: cylinder driving the shift lever through a rod end",f:1,w:1},{s:"media/shifter-bom.jpg",c:"Controller bill of materials, Rev D bench build",f:1,w:1},{s:"media/bfr-michigan.jpg",c:"B26 (car 118) in the paddock at FSAE Michigan, May 2026, wearing its 10th place overall sticker",k:1},{s:"media/bfr-testing-sunset.jpg",c:"Pre-competition shakedown on an airfield cone course"},{s:"media/bfr-overhead.jpg",c:"Car 118 rolling out on the Michigan grounds",k:1},{s:"media/bfr-testing.jpg",c:"Threading the cones during driver training"}]},
+   media:[{s:"media/shifter-system.jpg",c:"Power and system diagram: the stop switch cuts coil power in hardware, separate from the ESP32",f:1,w:1},{s:"media/shifter-pulse-test.jpg",c:"Dec 6, 2026 bench test: both coil outputs hold the 40 ms command within 0.2 ms. Command signal only, no valve connected",f:1,w:1},{s:"media/shifter-schematic.jpg",c:"Dec 2026: control board schematic in KiCad, Rev G draft",f:1,w:1},{s:"media/shifter-pcb.jpg",c:"Dec 2026: driver board render, not built yet",f:1},{s:"media/shifter-pcb-esp32.jpg",c:"Same board with the ESP32 in place",f:1},{s:"media/shifter-cad-concept.jpg",c:"Shifter stand CAD: air tank and regulator, MAC valve, cylinder and shift linkage",f:1},{s:"media/shifter-cad-linkage.jpg",c:"Shifter stand CAD: cylinder driving the shift lever through a rod end",f:1},{s:"media/shifter-bom.jpg",c:"Controller bill of materials, Rev D bench build",f:1,w:1},{s:"media/bfr-michigan.jpg",c:"B26 (car 118) in the paddock at FSAE Michigan, May 2026, wearing its 10th place overall sticker",k:1},{s:"media/bfr-testing-sunset.jpg",c:"Pre-competition shakedown on an airfield cone course"},{s:"media/bfr-overhead.jpg",c:"Car 118 rolling out on the Michigan grounds",k:1},{s:"media/bfr-testing.jpg",c:"Threading the cones during driver training"}]},
   {id:"high-roller",grp:"robots",feat:1,ctx:"Combat Robotics at Berkeley",when:"Fall 2025",badge:"1st of 20, undefeated",cover:"media/highroller-cad.jpg",fit:1,pv:"media/highroller-final.mp4",name:"High Roller, 1-lb combat robot",
    ks:[["1st / 20","undefeated in the antweight bracket"],["66 J","modeled weapon energy"],["69.6 m/s","weapon tip speed"]],
    sum:"3D-printed horizontal spinner, modeled at 66 J of weapon energy. Undefeated, 1st of 20.",
@@ -449,7 +448,7 @@ const PROJS=[
     "Undefeated through the bracket, 1st of 20"],
    spec:[["Class","1 lb antweight"],["Weapon","Horizontal shell spinner"],["Stored energy","66 J at 10,640 rpm (modeled)"],["Tip speed","69.6 m/s"],["Weapon MOI","1.06 × 10⁻⁴ kg·m²"],["Spin-up","90% energy in 0.42 s"],["Material","SuperPLA+"],["Result","1st of 20, undefeated"]],
    media:[{s:"media/highroller-cad.jpg",c:"Onshape model: roulette-wheel shell spinner over a printed chassis",f:1},{s:"media/highroller-exploded.jpg",c:"Exploded assembly: shell weapon, outrunner, drive pods and side armor",f:1},{v:"media/highroller-final.mp4",p:"media/highroller-final-poster.jpg",c:"The final, cut to the winning exchange",k:1},{s:"media/highroller-bench.jpg",c:"Competition day, Nov 2025: in the pits before the first match"},{s:"media/highroller-wrenching.jpg",c:"Wrenching between matches"}]},
-  {id:"gti",grp:"motorsport",ctx:"Personal build · SCCA autocross",when:"2022 – present",cover:"media/gti-sunset.jpg",big:1,dc:{s:"media/gti-sunset.jpg",pos:"50% 65%"},pv:"media/gti-autocross.mp4",name:"2002 GTI autocross build",
+  {id:"gti",grp:"motorsport",ctx:"Personal build · SCCA autocross",when:"2022 – present",cover:"media/gti-sunset.jpg",big:1,dc:{s:"media/gti-sunset.jpg",pos:"50% 65%"},name:"2002 GTI autocross build",
    sum:"My 1.8T Golf, torn down and rebuilt in the garage, now running SCCA autocross.",
    text:"My Rave Green 2002 Golf GTI 1.8T, which I'm building into an autocross car and run at SCCA events. I do the work myself in the garage, from pulling the cylinder head to tearing down the gearbox.",
    pts:["## Engine",
@@ -623,7 +622,7 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!RM&&!(navigator.conn
 
 const ORDER=[...PROJS.filter(p=>p.feat),...GROUPS.flatMap(g=>inGroup(g))];
 const dlg=$("dlg"),lb=$("lb");
-let pushed=false,curId=null,opener=null,openId=null,LB=[],GAL=[],CV=null,lbi=0,lbFrom=null,escNow=false,jgW=0,jgItems=null;
+let pushed=false,curId=null,opener=null,openId=null,LB=[],PH=[],CADS=[],CV=null,lbi=0,lbFrom=null,escNow=false,jgW=0,jgItems=null;
 const ratio=x=>AR[(x.p||x.s).replace(/^media\/|\.jpg$/g,"")]||4/3;
 /* Photo mosaic: rows of photos at one height that fill the width exactly. A key shot gets a taller row. */
 function rows(items,W,G){
@@ -642,8 +641,8 @@ function rows(items,W,G){
     return it.map((x,j)=>[x,r[j]*h*f,h]);});
 }
 function layJG(){const jg=$("jg");if(!jg)return;const W=jg.clientWidth-1;if(W===jgW)return;jgW=W;
-  jg.innerHTML=rows(jgItems,W,10).map(r=>`<div class="jr">${r.map(([x,w,h])=>{const i=GAL.indexOf(x);
-    return `<figure class="gi" style="--w:${w.toFixed(1)}px;--h:${h.toFixed(1)}px"><button data-lb="${i}" aria-label="${x.v?"Play video":"View photo"}: ${esc(x.c)}"><img src="${x.p||x.s}" alt="" loading="lazy" decoding="async"${x.pos?` style="object-position:${x.pos}"`:""}>${x.v?`<video data-src="${x.v}" muted loop playsinline preload="none" aria-hidden="true"></video><span class="play"></span>`:""}</button><figcaption aria-hidden="true">${esc(x.c)}</figcaption></figure>`;}).join("")}</div>`).join("");
+  jg.innerHTML=rows(jgItems,W,10).map(r=>`<div class="jr">${r.map(([x,w,h])=>{const i=jgItems.indexOf(x);
+    return `<figure class="gi" style="--w:${w.toFixed(1)}px;--h:${h.toFixed(1)}px"><button data-lb="p${i}" aria-label="${x.v?"Play video":"View photo"}: ${esc(x.c)}"><img src="${x.p||x.s}" alt="" loading="lazy" decoding="async"${x.pos?` style="object-position:${x.pos}"`:""}>${x.v?`<video data-src="${x.v}" muted loop playsinline preload="none" aria-hidden="true"></video><span class="play"></span>`:""}</button><figcaption aria-hidden="true">${esc(x.c)}</figcaption></figure>`;}).join("")}</div>`).join("");
   jg.querySelectorAll("img").forEach(im=>{if(im.complete)im.classList.add("ld");else im.addEventListener("load",()=>im.classList.add("ld"),{once:true});});
   wireVids();}
 /* gallery clips play muted on a loop while on screen; they load only when first scrolled into view */
@@ -675,7 +674,7 @@ function open(id,push){
   const cv=dc?{s:dc.s,c:capOf(dc.s)||p.name,f:dc.cad}:null;
   const rest=all.filter(x=>!cv||x.s!==cv.s);
   const photos=rest.filter(x=>!x.f),cads=rest.filter(x=>x.f);
-  GAL=[...photos,...cads];CV=cv;jgItems=photos;jgW=0;
+  PH=photos;CADS=cads;CV=cv;jgItems=photos;jgW=0;
   const dimg=card?`<div class="dimg card">${cover(p)}</div>`
     :`<button class="dimg${dc.cad?" bp":""}" data-lb="c" aria-label="View full size: ${esc(cv.c)}"><img src="${dc.s}" alt="" fetchpriority="high" decoding="async"${dc.pos?` style="object-position:${dc.pos}"`:""}></button>`;
   const meta=esc([p.ctx,p.when].filter(Boolean).join(" · "));
@@ -688,8 +687,8 @@ function open(id,push){
   if(!was){dlg.showModal();document.documentElement.style.overflow="hidden";}
   $("dbody").innerHTML=`<div class="dcover ${mode}">${dimg}<div class="dtxt">${ttl}${mode==="split"?lede+ks:""}</div></div>
     <div class="dtop${spec?"":" solo"}"><div>${mode==="wide"?lede+ks:""}${p.fix?`<p class="fix"><b>What broke and how I fixed it</b>${esc(p.fix)}</p>`:""}${lead}${body(p.pts)}</div>${spec?`<div class="dspec">${spec}</div>`:""}</div>
-    ${photos.length?`<div class="chap"><h3 class="galh">Photos${vids?" &amp; video":""}</h3><button class="va" data-lb="0">View all ${GAL.length}</button></div><div class="jg" id="jg"></div><p class="fsc" id="fsc" aria-hidden="true">1 / ${photos.length} · swipe for more</p>`:""}
-    ${cads.length?`<div class="chap"><h3 class="galh">CAD, drawings &amp; data</h3></div><div class="cg">${cads.map(x=>`<figure class="cgi${x.w?" w":""}"><button data-lb="${GAL.indexOf(x)}" aria-label="View full size: ${esc(x.c)}"><img src="${x.s}" alt="" loading="lazy" decoding="async"></button><figcaption>${esc(x.c)}</figcaption></figure>`).join("")}</div>`:""}
+    ${photos.length?`<div class="chap"><h3 class="galh">Photos${vids?" &amp; video":""}</h3><button class="va" data-lb="p0">View all ${photos.length}</button></div><div class="jg" id="jg"></div><p class="fsc" id="fsc" aria-hidden="true">1 / ${photos.length} · swipe for more</p>`:""}
+    ${cads.length?`<div class="chap"><h3 class="galh">CAD, drawings &amp; data</h3></div><div class="cg">${cads.map(x=>`<figure class="cgi${x.w?" w":""}"><button data-lb="k${cads.indexOf(x)}" aria-label="View full size: ${esc(x.c)}"><img src="${x.s}" alt="" loading="lazy" decoding="async"></button><figcaption>${esc(x.c)}</figcaption></figure>`).join("")}</div>`:""}
     <div class="pager"><button data-go="${prev.id}">← ${esc(prev.name)}</button><button data-go="${next.id}">${esc(next.name)} →</button></div>`;
   layJG();
   const jg=$("jg");if(jg)jg.addEventListener("scroll",()=>{const f=jg.querySelector(".gi");if(!f)return;const n=Math.round(jg.scrollLeft/(f.offsetWidth+10));$("fsc").textContent=`${Math.min(n+1,photos.length)} / ${photos.length}`;},{passive:true});
@@ -730,7 +729,7 @@ dlg.addEventListener("close",()=>{/* focus goes back to whatever opened the dial
   lbClose(true);if(gio)gio.disconnect();const t=curId!==openId&&document.querySelector(`.tile[data-id="${curId}"]`)||opener;if(t&&t.focus)setTimeout(()=>t.focus({preventScroll:true}),0);document.documentElement.style.overflow="";$("dbody").innerHTML="";
   if(isProj(location.hash)){if(pushed){pushed=false;history.back();}else history.replaceState(null,"",location.pathname+location.search);}});
 $("dclose").addEventListener("click",shut);
-dlg.addEventListener("click",e=>{if(e.target===dlg){shut();return;}const l=e.target.closest("[data-lb]");if(l&&!lb.contains(l)){const c=l.dataset.lb==="c";LB=c?[CV,...GAL]:GAL;lbOpen(c?0:+l.dataset.lb,l);return;}const g=e.target.closest("[data-go]");if(g){open(g.dataset.go);return;}const a=e.target.closest('a[href^="#"]');if(a&&isProj(a.getAttribute("href"))){e.preventDefault();open(a.getAttribute("href").slice(1));}});
+dlg.addEventListener("click",e=>{if(e.target===dlg){shut();return;}const l=e.target.closest("[data-lb]");if(l&&!lb.contains(l)){const k=l.dataset.lb[0];LB=k==="c"?[CV,...(CV.f?CADS:PH)]:k==="k"?CADS:PH;lbOpen(k==="c"?0:+l.dataset.lb.slice(1),l);return;}const g=e.target.closest("[data-go]");if(g){open(g.dataset.go);return;}const a=e.target.closest('a[href^="#"]');if(a&&isProj(a.getAttribute("href"))){e.preventDefault();open(a.getAttribute("href").slice(1));}});
 /* any in-page link to a project opens the dialog */
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||dlg.contains(a)||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;const h=a.getAttribute("href");if(!isProj(h))return;e.preventDefault();open(h.slice(1),true);});
 const route=()=>{const id=location.hash.slice(1);if(byId[id])open(id,false);else if(dlg.open){pushed=false;shut();}};
