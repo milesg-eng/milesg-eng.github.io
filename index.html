@@ -188,8 +188,8 @@ dt{color:var(--muted);padding-right:18px}
 .jg{display:flex;flex-direction:column;gap:10px}
 .jr{display:flex;gap:10px}
 .gi{position:relative;margin:0;flex:none;width:var(--w);height:var(--h);border-radius:6px;overflow:hidden;background:var(--panel)}
-.gi button,.cgi button,.dimg{display:block;width:100%;padding:0;border:0;margin:0;background:none;color:inherit;font:inherit;cursor:zoom-in;border-radius:inherit}
-.gi button{height:100%}
+.gi button,.cgi button,.dimg{display:block;width:100%;padding:0;border:0;margin:0;color:inherit;font:inherit;cursor:zoom-in;border-radius:inherit}
+.gi button{height:100%;background:none}.dimg:not(.bp){background:none}
 .gi img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease,opacity .4s ease}
 .gi img:not(.ld){opacity:0}
 .gi:hover img{transform:scale(1.025)}
@@ -243,8 +243,8 @@ dt{color:var(--muted);padding-right:18px}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
 .pager button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pager button:hover{border-color:var(--blue);color:var(--blue)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bp{background-color:#e3e8ef;background-image:radial-gradient(circle,#9aa6b8 1px,transparent 1.3px)}:root:not([data-theme=light]) .bp{filter:brightness(.9)}:root:not([data-theme=light]) .hero{border-bottom:1px solid rgba(253,181,21,.28)}:root:not([data-theme=light]) .cgi button,:root:not([data-theme=light]) .lfig:not(.ph) img{filter:brightness(.88)}}
-:root[data-theme=dark] .bp{background-color:#e3e8ef;background-image:radial-gradient(circle,#9aa6b8 1px,transparent 1.3px)}:root[data-theme=dark] .bp{filter:brightness(.9)}:root[data-theme=dark] .hero{border-bottom:1px solid rgba(253,181,21,.28)}:root[data-theme=dark] .cgi button,:root[data-theme=dark] .lfig:not(.ph) img{filter:brightness(.88)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bp{background-color:#d9dfe8;background-image:radial-gradient(circle,#7d8aa0 1.2px,transparent 1.6px)}:root:not([data-theme=light]) .hero{border-bottom:1px solid rgba(253,181,21,.28)}:root:not([data-theme=light]) .cgi button,:root:not([data-theme=light]) .lfig:not(.ph) img{filter:brightness(.88)}}
+:root[data-theme=dark] .bp{background-color:#d9dfe8;background-image:radial-gradient(circle,#7d8aa0 1.2px,transparent 1.6px)}:root[data-theme=dark] .hero{border-bottom:1px solid rgba(253,181,21,.28)}:root[data-theme=dark] .cgi button,:root[data-theme=dark] .lfig:not(.ph) img{filter:brightness(.88)}
 @media(min-width:761px){.hero h1{white-space:nowrap}}
 @media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.odd>.tile:first-child{grid-column:1/-1}.grid.odd>.tile:first-child .ph{aspect-ratio:16/9}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.dtop{grid-template-columns:minmax(0,1fr)}
  .grid.big,.grid.big.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.big.n3>.tile:first-child{grid-row:auto}.grid.big.n3>.tile:first-child .ph{flex:none;min-height:0;aspect-ratio:16/9}.grid.big.n2>.tile:first-child .ph,.grid.big.n2>.tile:last-child .ph{flex:none;aspect-ratio:4/3}
@@ -604,7 +604,7 @@ const tile=(p,feat,big)=>{
   const ttl=`<${h} id="t-${p.id}">${esc(p.name)}</${h}>`;
   /* a featured photo carries its title on the picture */
   const ovl=feat&&typeof p.cover==="string"&&!p.fit;
-  return `<a class="tile" href="#${p.id}" data-id="${p.id}"${p.pv?` data-pv="${p.pv}"`:""} aria-labelledby="t-${p.id}" aria-describedby="s-${p.id}"><div class="ph${bp?" bp":""}">${big&&p.bigc?cover(p,feat,p.bigc,p.bigpos):cover(p,feat)}${p.badge?`<span class="badge">${esc(p.badge)}</span>`:""}${counts(p)}${ovl?`<div class="ovl">${meta}${ttl}</div>`:""}</div>${ovl?"":meta+ttl}<p id="s-${p.id}">${esc(p.sum)}</p>${feat?`<span class="more" aria-hidden="true">Open case study →</span>`:""}</a>`;
+  return `<a class="tile" href="#${p.id}" data-id="${p.id}"${p.pv?` data-pv="${p.pv}"`:""} aria-labelledby="t-${p.id}" aria-describedby="s-${p.id}"><div class="ph${bp?" bp":""}">${big&&p.bigc?cover(p,feat,p.bigc,p.bigpos):cover(p,feat)}${p.badge?`<span class="badge">${esc(p.badge)}</span>`:""}${counts(p)}${ovl?`<div class="ovl">${ttl}</div>`:""}</div>${ovl?meta:meta+ttl}<p id="s-${p.id}">${esc(p.sum)}</p>${feat?`<span class="more" aria-hidden="true">Open case study →</span>`:""}</a>`;
 };
 const inGroup=g=>PROJS.filter(p=>p.grp===g.id&&!p.feat);
 $("jump").innerHTML=GROUPS.map(g=>`<a href="#g-${g.id}">${esc(g.title)}<span class="small">${PROJS.filter(p=>p.grp===g.id).length}</span></a>`).join("");
@@ -619,7 +619,7 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!RM&&!(navigator.conn
 
 const ORDER=[...PROJS.filter(p=>p.feat),...GROUPS.flatMap(g=>inGroup(g))];
 const dlg=$("dlg"),lb=$("lb");
-let pushed=false,curId=null,opener=null,openId=null,LB=[],lbi=0,lbFrom=null,escNow=false,jgW=0,jgItems=null;
+let pushed=false,curId=null,opener=null,openId=null,LB=[],GAL=[],CV=null,lbi=0,lbFrom=null,escNow=false,jgW=0,jgItems=null;
 const ratio=x=>AR[(x.p||x.s).replace(/^media\/|\.jpg$/g,"")]||4/3;
 /* Photo mosaic: rows of photos at one height that fill the width exactly. A key shot gets a taller row. */
 function rows(items,W,G){
@@ -638,7 +638,7 @@ function rows(items,W,G){
     return it.map((x,j)=>[x,r[j]*h*f,h]);});
 }
 function layJG(){const jg=$("jg");if(!jg)return;const W=jg.clientWidth-1;if(W===jgW)return;jgW=W;
-  jg.innerHTML=rows(jgItems,W,10).map(r=>`<div class="jr">${r.map(([x,w,h])=>{const i=LB.indexOf(x);
+  jg.innerHTML=rows(jgItems,W,10).map(r=>`<div class="jr">${r.map(([x,w,h])=>{const i=GAL.indexOf(x);
     return `<figure class="gi" style="--w:${w.toFixed(1)}px;--h:${h.toFixed(1)}px"><button data-lb="${i}" aria-label="${x.v?"Play video":"View photo"}: ${esc(x.c)}"><img src="${x.p||x.s}" alt="" loading="lazy" decoding="async"${x.pos?` style="object-position:${x.pos}"`:""}>${x.v?`<span class="play"></span>`:""}</button><figcaption aria-hidden="true">${esc(x.c)}</figcaption></figure>`;}).join("")}</div>`).join("");
   jg.querySelectorAll("img").forEach(im=>{if(im.complete)im.classList.add("ld");else im.addEventListener("load",()=>im.classList.add("ld"),{once:true});});}
 const body=pts=>{if(!pts)return "";let out="",open=false;
@@ -663,9 +663,9 @@ function open(id,push){
   const cv=dc?{s:dc.s,c:capOf(dc.s)||p.name,f:dc.cad}:null;
   const rest=all.filter(x=>!cv||x.s!==cv.s);
   const photos=rest.filter(x=>!x.f),cads=rest.filter(x=>x.f);
-  LB=[...(cv?[cv]:[]),...photos,...cads];jgItems=photos;jgW=0;
+  GAL=[...photos,...cads];CV=cv;jgItems=photos;jgW=0;
   const dimg=card?`<div class="dimg card">${cover(p)}</div>`
-    :`<button class="dimg${dc.cad?" bp":""}" data-lb="0" aria-label="View full size: ${esc(cv.c)}"><img src="${dc.s}" alt="" fetchpriority="high" decoding="async"${dc.pos?` style="object-position:${dc.pos}"`:""}></button>`;
+    :`<button class="dimg${dc.cad?" bp":""}" data-lb="c" aria-label="View full size: ${esc(cv.c)}"><img src="${dc.s}" alt="" fetchpriority="high" decoding="async"${dc.pos?` style="object-position:${dc.pos}"`:""}></button>`;
   const meta=esc([p.ctx,p.when].filter(Boolean).join(" · "));
   const ttl=`<p class="kick">${esc(p.badge||GT[p.grp])}</p><h2 id="dtitle" tabindex="-1">${esc(p.name)}</h2><p class="dmeta">${meta}</p>`;
   const ks=p.ks?`<ul class="ks">${p.ks.map(([n,l])=>`<li><b>${esc(n)}</b>${esc(l)}</li>`).join("")}</ul>`:"";
@@ -676,8 +676,8 @@ function open(id,push){
   if(!was){dlg.showModal();document.documentElement.style.overflow="hidden";}
   $("dbody").innerHTML=`<div class="dcover ${mode}">${dimg}<div class="dtxt">${ttl}${mode==="split"?lede+ks:""}</div></div>
     <div class="dtop${spec?"":" solo"}"><div>${mode==="wide"?lede+ks:""}${p.fix?`<p class="fix"><b>What broke and how I fixed it</b>${esc(p.fix)}</p>`:""}${lead}${body(p.pts)}</div>${spec?`<div class="dspec">${spec}</div>`:""}</div>
-    ${photos.length?`<div class="chap"><h3 class="galh">Photos${vids?" &amp; video":""}</h3><button class="va" data-lb="${LB.indexOf(photos[0])}">View all ${photos.length}</button></div><div class="jg" id="jg"></div><p class="fsc" id="fsc" aria-hidden="true">1 / ${photos.length} · swipe for more</p>`:""}
-    ${cads.length?`<div class="chap"><h3 class="galh">CAD, drawings &amp; data</h3></div><div class="cg">${cads.map(x=>`<figure class="cgi${x.w?" w":""}"><button data-lb="${LB.indexOf(x)}" aria-label="View full size: ${esc(x.c)}"><img src="${x.s}" alt="" loading="lazy" decoding="async"></button><figcaption>${esc(x.c)}</figcaption></figure>`).join("")}</div>`:""}
+    ${photos.length?`<div class="chap"><h3 class="galh">Photos${vids?" &amp; video":""}</h3><button class="va" data-lb="0">View all ${GAL.length}</button></div><div class="jg" id="jg"></div><p class="fsc" id="fsc" aria-hidden="true">1 / ${photos.length} · swipe for more</p>`:""}
+    ${cads.length?`<div class="chap"><h3 class="galh">CAD, drawings &amp; data</h3></div><div class="cg">${cads.map(x=>`<figure class="cgi${x.w?" w":""}"><button data-lb="${GAL.indexOf(x)}" aria-label="View full size: ${esc(x.c)}"><img src="${x.s}" alt="" loading="lazy" decoding="async"></button><figcaption>${esc(x.c)}</figcaption></figure>`).join("")}</div>`:""}
     <div class="pager"><button data-go="${prev.id}">← ${esc(prev.name)}</button><button data-go="${next.id}">${esc(next.name)} →</button></div>`;
   layJG();
   const jg=$("jg");if(jg)jg.addEventListener("scroll",()=>{const f=jg.querySelector(".gi");if(!f)return;const n=Math.round(jg.scrollLeft/(f.offsetWidth+10));$("fsc").textContent=`${Math.min(n+1,photos.length)} / ${photos.length}`;},{passive:true});
@@ -718,7 +718,7 @@ dlg.addEventListener("close",()=>{/* focus goes back to whatever opened the dial
   lbClose(true);const t=curId!==openId&&document.querySelector(`.tile[data-id="${curId}"]`)||opener;if(t&&t.focus)setTimeout(()=>t.focus({preventScroll:true}),0);document.documentElement.style.overflow="";$("dbody").innerHTML="";
   if(isProj(location.hash)){if(pushed){pushed=false;history.back();}else history.replaceState(null,"",location.pathname+location.search);}});
 $("dclose").addEventListener("click",shut);
-dlg.addEventListener("click",e=>{if(e.target===dlg){shut();return;}const l=e.target.closest("[data-lb]");if(l&&!lb.contains(l)){lbOpen(+l.dataset.lb,l);return;}const g=e.target.closest("[data-go]");if(g){open(g.dataset.go);return;}const a=e.target.closest('a[href^="#"]');if(a&&isProj(a.getAttribute("href"))){e.preventDefault();open(a.getAttribute("href").slice(1));}});
+dlg.addEventListener("click",e=>{if(e.target===dlg){shut();return;}const l=e.target.closest("[data-lb]");if(l&&!lb.contains(l)){const c=l.dataset.lb==="c";LB=c?[CV,...GAL]:GAL;lbOpen(c?0:+l.dataset.lb,l);return;}const g=e.target.closest("[data-go]");if(g){open(g.dataset.go);return;}const a=e.target.closest('a[href^="#"]');if(a&&isProj(a.getAttribute("href"))){e.preventDefault();open(a.getAttribute("href").slice(1));}});
 /* any in-page link to a project opens the dialog */
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||dlg.contains(a)||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;const h=a.getAttribute("href");if(!isProj(h))return;e.preventDefault();open(h.slice(1),true);});
 const route=()=>{const id=location.hash.slice(1);if(byId[id])open(id,false);else if(dlg.open){pushed=false;shut();}};
